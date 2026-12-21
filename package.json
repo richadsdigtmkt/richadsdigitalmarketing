@@ -1,0 +1,22 @@
+{
+  "name": "richadsdigitalmarketing",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/richadsdigtmkt/richadsdigitalmarketing.git"
+  },
+  "bugs": {
+    "url": "https://github.com/richadsdigtmkt/richadsdigitalmarketing/issues"
+  },
+  "homepage": "https://github.com/richadsdigtmkt/richadsdigitalmarketing#readme",
+  "dependencies": {
+    "astro": "^7.5.3"
+  },
+  "private": true,
+  "type": "module"
+}
