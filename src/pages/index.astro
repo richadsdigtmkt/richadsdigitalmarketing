@@ -9,7 +9,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>{BRAND}</title>
+  <title>{DICTS.es.home.title}</title>
+  <meta name="description" content={DICTS.es.home.description} />
   <link rel="canonical" href={`${SITE}/es/`} />
   {LANGS.map((l) => <link rel="alternate" hreflang={l} href={`${SITE}/${l}/`} />)}
   <link rel="alternate" hreflang="x-default" href={`${SITE}/es/`} />
@@ -23,6 +24,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <style>body{font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0}a{margin:0 8px}</style>
 </head>
 <body>
+  <main>
+  <h1 style="font-size:22px">{BRAND}</h1>
   <p>{LANGS.map((l) => <a href={`${base}/${l}/`} hreflang={l}>{DICTS[l].langName}</a>)}</p>
+  </main>
 </body>
 </html>

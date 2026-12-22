@@ -16,7 +16,7 @@ const short = (t: string) => (t.length <= 170 ? t : t.slice(0, t.lastIndexOf(' '
   )}
   <div class="case-body">
     <p class="case-meta">{c.client && <b>{c.client} · </b>}{c.sector} · {c.market}</p>
-    <h3>{c.title}</h3>
+    {wide ? <h2 class="h3">{c.title}</h2> : <h3>{c.title}</h3>}
     {!compact && <><p class="case-l">{labels.situation}</p><p>{c.situation}</p><p class="case-l">{labels.work}</p><p>{c.work}</p></>}
     {c.ai && <div class="case-ai"><p class="case-l">{labels.ai}</p><p>{compact ? short(c.ai) : c.ai}</p></div>}
     {!compact && c.tools && <p class="case-tools">{c.tools.map((t) => <span>{t}</span>)}</p>}

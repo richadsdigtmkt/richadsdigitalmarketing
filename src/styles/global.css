@@ -199,3 +199,4 @@ th { background: var(--chip); }
 :root[data-theme="dark"] .step::before { background: linear-gradient(90deg, #c79bf0, #f2919f 45%, #e9a04a); -webkit-background-clip: text; background-clip: text; }
 @media (max-width: 640px) { .theme-btn { position: absolute; top: 9px; right: 132px; width: 30px; height: 30px; margin: 0; } }
 @media (max-width: 640px) { .nav > a.n-blog { display: none; } }
+h2.h3 { font-size: 24px; line-height: 1.15; margin: 0 0 8px; font-weight: 600; }
