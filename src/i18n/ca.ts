@@ -315,9 +315,9 @@ export const ca: Dict = {
     {
       id: 'ai', slug: 'ia-automatitzacions-marqueting', name: 'IA i automatitzacions de màrqueting',
       card: "T'ensenyo a fer el teu màrqueting amb IA i munto les automatitzacions que tenen sentit per al teu negoci. Ho fas tu, amb la meva guia.",
-      title: "IA i automatitzacions de màrqueting per a PIMES | Ricard Rodríguez",
+      title: "Consultor d'IA per a PIMES i màrqueting automatitzat | RichAds",
       description: "Formació pràctica, assistents d'IA amb la informació del teu negoci i automatitzacions de màrqueting per a PIMES, amb un especialista al teu costat.",
-      h1: 'IA i automatitzacions de màrqueting',
+      h1: "Consultor d'IA i automatitzacions de màrqueting per a PIMES",
       lead: "Les eines d'IA donen resultats genèrics si no coneixen el teu negoci, i és fàcil perdre setmanes provant sense un pla. T'acompanyo perquè facis el teu màrqueting amb IA: configuro assistents amb la informació de la teva empresa, automatitzo les tasques repetitives i t'ensenyo a fer-ho servir tot amb casos reals del teu negoci.",
       forWhoTitle: 'Té sentit si',
       forWho: [
@@ -346,9 +346,9 @@ export const ca: Dict = {
     {
       id: 'ads', slug: 'publicitat-en-linia', name: 'Publicitat en línia',
       card: 'Campanyes a Google Ads, ChatGPT Ads, Meta, Microsoft, Reddit i LinkedIn, amb el focus en consultes i vendes reals.',
-      title: 'Publicitat en línia per a PIMES: Google Ads i més | Ricard Rodríguez',
+      title: "Consultor de Google Ads i ChatGPT Ads per a PIMES | RichAds",
       description: 'Creació i gestió de campanyes a Google Ads, ChatGPT Ads, Meta Ads, Microsoft Ads, Reddit Ads i LinkedIn Ads per a PIMES, amb mesura de consultes i vendes.',
-      h1: 'Publicitat en línia',
+      h1: "Consultor de Google Ads i publicitat en línia",
       lead: "Creo i gestiono campanyes a les plataformes on són els teus clients, sempre amb la mesura ben muntada per saber quines consultes i quines vendes porta cada euro. Pot ser una gestió completa o un muntatge que després portes tu amb el meu suport.",
       forWhoTitle: 'Té sentit si',
       forWho: [
@@ -377,9 +377,9 @@ export const ca: Dict = {
     {
       id: 'seo', slug: 'seo-geo', name: 'SEO i GEO',
       card: "Posicionament a Google i visibilitat a les respostes de ChatGPT, Gemini, Perplexity i els resums amb IA de Google.",
-      title: 'SEO i GEO: visibilitat a Google i a la IA | Ricard Rodríguez',
+      title: "Consultor SEO i GEO: aparèixer a Google i a ChatGPT | RichAds",
       description: "SEO tècnic i de continguts, i GEO per aparèixer a les respostes de ChatGPT, Gemini, Perplexity i els resums amb IA de Google.",
-      h1: 'SEO i GEO',
+      h1: "Consultor SEO i GEO: aparèixer a Google i a ChatGPT",
       lead: "Cada vegada més clients busquen a ChatGPT o llegeixen el resum amb IA de Google abans de visitar un web. Treballo el posicionament orgànic del teu web a Google i la seva visibilitat a les respostes dels cercadors d'IA (GEO), amb contingut que respon el que els teus clients pregunten de veritat.",
       forWhoTitle: 'Té sentit si',
       forWho: [
@@ -402,9 +402,9 @@ export const ca: Dict = {
     {
       id: 'tracking', slug: 'tracking-consent-mode', name: 'Tracking i mesura',
       card: 'Google Tag Manager, GA4, conversions i Consent Mode v2 ben muntats, perquè les teves dades siguin fiables i legals.',
-      title: 'Tracking de conversions i Consent Mode v2 | Ricard Rodríguez',
+      title: "Consent Mode v2, GA4 i tracking de conversions | RichAds",
       description: 'Configuració de Google Tag Manager, GA4, conversions de Google Ads i Meta, conversions millorades i Consent Mode v2 amb el teu bàner de galetes.',
-      h1: 'Tracking i mesura',
+      h1: "Tracking de conversions, GA4 i Consent Mode v2",
       lead: "Si les conversions no es mesuren bé, la publicitat optimitza a cegues i els informes enganyen. Configuro el tracking complet del teu web perquè cada consulta, trucada o venda arribi a les teves plataformes d'anuncis i a GA4, respectant el consentiment de galetes.",
       forWhoTitle: 'Té sentit si',
       forWho: [
@@ -482,9 +482,9 @@ export const ca: Dict = {
     {
       id: 'social', slug: 'xarxes-socials', name: 'Xarxes socials',
       card: 'Estratègia, contingut i publicació a xarxes socials, amb IA per produir més en menys temps i amb el teu to.',
-      title: 'Xarxes socials per a PIMES | Ricard Rodríguez',
+      title: "Gestió de xarxes socials per a PIMES amb IA | Ricard Rodríguez",
       description: "Estratègia, calendari i contingut per a Instagram, LinkedIn i Facebook, amb IA per produir més ràpid i mantenir el to del teu negoci.",
-      h1: 'Xarxes socials',
+      h1: "Gestió de xarxes socials per a PIMES",
       lead: "Les xarxes funcionen quan hi ha constància i un missatge clar. T'ajudo a definir què publicar, preparo el calendari i el contingut, i t'ensenyo a produir-lo amb IA perquè el puguis mantenir tu, o el gestiono jo si ho prefereixes.",
       forWhoTitle: 'Té sentit si',
       forWho: [
@@ -506,9 +506,9 @@ export const ca: Dict = {
     {
       id: 'consulting', slug: 'auditoria-consultoria', name: 'Auditoria i consultoria',
       card: "Reviso els teus comptes i la teva estratègia amb dades reals, i et dono una segona opinió o formació per al teu equip.",
-      title: 'Auditoria i consultoria de màrqueting digital | Ricard Rodríguez',
+      title: "Consultor de màrqueting digital i auditories | Ricard Rodríguez",
       description: "Auditories de comptes de publicitat, tracking i web, segona opinió i formació per a equips interns i agències.",
-      h1: 'Auditoria i consultoria',
+      h1: "Consultor de màrqueting digital: auditoria i segona opinió",
       lead: "Una mirada externa amb experiència, per saber què funciona, què falla i què cal canviar primer. Serveix igual si portes el teu màrqueting tu, amb el teu equip, amb una agència o amb un freelance.",
       forWhoTitle: 'Té sentit si',
       forWho: [

@@ -307,9 +307,9 @@ export const de: Dict = {
     {
       id: 'ai', slug: 'ki-automatisierung-marketing', name: 'KI und Marketing-Automatisierung',
       card: 'Ich zeige Ihnen, wie Sie Ihr Marketing mit KI machen, und richte die Automatisierungen ein, die für Ihr Unternehmen Sinn ergeben. Sie machen es, mit meiner Anleitung.',
-      title: 'KI und Marketing-Automatisierung für KMU | Ricard Rodríguez',
+      title: "KI-Beratung für KMU: Marketing und Automatisierung | RichAds",
       description: 'Praxisschulung, KI-Assistenten mit den Informationen Ihres Unternehmens und Marketing-Automatisierungen für KMU, begleitet von einem Spezialisten.',
-      h1: 'KI und Marketing-Automatisierung',
+      h1: "KI-Beratung und Marketing-Automatisierung für KMU",
       lead: 'KI-Tools liefern beliebige Ergebnisse, wenn sie Ihr Unternehmen nicht kennen, und ohne Plan vergehen schnell Wochen mit Ausprobieren. Ich begleite Sie, damit Sie Ihr Marketing mit KI machen: Ich richte Assistenten mit den Informationen Ihres Unternehmens ein, automatisiere wiederkehrende Aufgaben und zeige Ihnen alles an echten Fällen aus Ihrem Unternehmen.',
       forWhoTitle: 'Sinnvoll, wenn',
       forWho: [
@@ -338,9 +338,9 @@ export const de: Dict = {
     {
       id: 'ads', slug: 'online-werbung', name: 'Online-Werbung',
       card: 'Kampagnen in Google Ads, ChatGPT Ads, Meta, Microsoft, Reddit und LinkedIn, mit Fokus auf echte Anfragen und Verkäufe.',
-      title: 'Online-Werbung für KMU: Google Ads und mehr | Ricard Rodríguez',
+      title: "Google Ads Freelancer und ChatGPT-Werbung für KMU | RichAds",
       description: 'Kampagnen in Google Ads, ChatGPT Ads, Meta, Microsoft, Reddit und LinkedIn für KMU: Einrichtung und Betreuung, mit Messung von Anfragen und Verkäufen.',
-      h1: 'Online-Werbung',
+      h1: "Google Ads Freelancer für KMU, auch für ChatGPT-Werbung",
       lead: 'Ich richte Kampagnen auf den Plattformen ein, auf denen Ihre Kunden sind, und betreue sie, immer mit sauberer Messung, damit Sie wissen, welche Anfragen und Verkäufe jeder Euro bringt. Als komplette Betreuung oder als Einrichtung, die Sie danach mit meiner Unterstützung selbst führen.',
       forWhoTitle: 'Sinnvoll, wenn',
       forWho: [
@@ -369,9 +369,9 @@ export const de: Dict = {
     {
       id: 'seo', slug: 'seo-geo', name: 'SEO und GEO',
       card: 'Sichtbarkeit bei Google und in den Antworten von ChatGPT, Gemini, Perplexity und den KI-Übersichten von Google.',
-      title: 'SEO und GEO: sichtbar bei Google und in der KI | Ricard Rodríguez',
+      title: "SEO Freelancer und GEO-Optimierung für KMU | Ricard Rodríguez",
       description: 'Technisches SEO und Content-SEO sowie GEO, um in den Antworten von ChatGPT, Gemini, Perplexity und den KI-Übersichten von Google zu erscheinen.',
-      h1: 'SEO und GEO',
+      h1: "SEO Freelancer und GEO-Optimierung",
       lead: 'Immer mehr Kunden fragen ChatGPT oder lesen die KI-Übersicht von Google, bevor sie eine Website besuchen. Ich arbeite an der organischen Sichtbarkeit Ihrer Website bei Google und in den Antworten von KI-Suchmaschinen (GEO), mit Inhalten, die beantworten, was Ihre Kunden wirklich fragen.',
       forWhoTitle: 'Sinnvoll, wenn',
       forWho: [
@@ -394,9 +394,9 @@ export const de: Dict = {
     {
       id: 'tracking', slug: 'tracking-consent-mode', name: 'Tracking und Messung',
       card: 'Google Tag Manager, GA4, Conversions und Consent Mode v2 sauber eingerichtet, damit Ihre Daten verlässlich und rechtskonform sind.',
-      title: 'Conversion-Tracking und Consent Mode v2 | Ricard Rodríguez',
+      title: "Conversion-Tracking, Server-Side und Consent Mode v2 | RichAds",
       description: 'Einrichtung von Google Tag Manager, GA4, Conversions für Google Ads und Meta, Enhanced Conversions und Consent Mode v2 mit Ihrem Cookie-Banner.',
-      h1: 'Tracking und Messung',
+      h1: "Conversion-Tracking und Consent Mode v2",
       lead: 'Wenn Conversions nicht sauber gemessen werden, optimiert die Werbung im Blindflug und die Berichte täuschen. Ich richte das komplette Tracking Ihrer Website ein, damit jede Anfrage, jeder Anruf und jeder Kauf in Ihren Werbeplattformen und in GA4 ankommt, unter Beachtung der Cookie-Einwilligung.',
       forWhoTitle: 'Sinnvoll, wenn',
       forWho: [
@@ -450,9 +450,9 @@ export const de: Dict = {
     {
       id: 'cro', slug: 'cro', name: 'CRO und Landingpages',
       card: 'Ich analysiere die Seiten, auf denen Ihre Besucher landen, und schlage Änderungen vor, damit mehr zu Anfragen oder Käufen werden.',
-      title: 'CRO und Landingpage-Optimierung | Ricard Rodríguez',
+      title: "Conversion-Optimierung und Landingpages | Ricard Rodríguez",
       description: 'Analyse von Landingpages, Formularen und Bestellprozessen, um die Conversion-Rate Ihrer Website zu verbessern.',
-      h1: 'CRO und Landingpages',
+      h1: "Conversion-Optimierung und Landingpages",
       lead: 'Für Besuche zu zahlen, die nicht konvertieren, ist teuer. Ich prüfe Ihre Seiten aus Sicht derer, die über eine Anzeige oder eine Suche kommen, und schlage konkrete Änderungen vor, damit mehr Besuche zu Anfragen oder Käufen werden.',
       forWhoTitle: 'Sinnvoll, wenn',
       forWho: [
@@ -474,9 +474,9 @@ export const de: Dict = {
     {
       id: 'social', slug: 'social-media', name: 'Social Media',
       card: 'Strategie, Inhalte und Veröffentlichung in sozialen Netzwerken, mit KI, um in weniger Zeit mehr zu produzieren, in Ihrer Tonalität.',
-      title: 'Social Media für KMU | Ricard Rodríguez',
+      title: "Social Media Betreuung für KMU | Ricard Rodríguez",
       description: 'Strategie, Redaktionsplan und Inhalte für Instagram, LinkedIn und Facebook, mit KI für schnellere Produktion in der Tonalität Ihres Unternehmens.',
-      h1: 'Social Media',
+      h1: "Social Media Betreuung für KMU",
       lead: 'Soziale Netzwerke funktionieren mit Regelmäßigkeit und einer klaren Botschaft. Ich helfe Ihnen festzulegen, was Sie veröffentlichen, erstelle Redaktionsplan und Inhalte und zeige Ihnen, wie Sie sie mit KI selbst produzieren, oder ich übernehme die Betreuung, wenn Sie das lieber möchten.',
       forWhoTitle: 'Sinnvoll, wenn',
       forWho: [
@@ -498,9 +498,9 @@ export const de: Dict = {
     {
       id: 'consulting', slug: 'audit-beratung', name: 'Audit und Beratung',
       card: 'Ich prüfe Ihre Konten und Ihre Strategie mit echten Daten und gebe Ihnen eine Zweitmeinung oder eine Schulung für Ihr Team.',
-      title: 'Audit und Beratung im Online-Marketing | Ricard Rodríguez',
+      title: "Online-Marketing-Beratung und Google Ads Audit | RichAds",
       description: 'Audits von Werbekonten, Tracking und Website, Zweitmeinung und Schulung für interne Teams und Agenturen.',
-      h1: 'Audit und Beratung',
+      h1: "Online-Marketing-Beratung und Audit",
       lead: 'Ein erfahrener Blick von außen: was funktioniert, was nicht und was zuerst geändert werden sollte. Egal, ob Sie Ihr Marketing selbst, mit Ihrem Team, einer Agentur oder einem Freelancer machen.',
       forWhoTitle: 'Sinnvoll, wenn',
       forWho: [
