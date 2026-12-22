@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import type { Lang } from '../../config';
+import { DICTS, fill, pathFor, url } from '../../lib/i18n';
+interface Props { lang: Lang; alt: Record<Lang, string>; kind: 'legal' | 'privacy' }
+const { lang, alt, kind } = Astro.props;
+const d = DICTS[lang];
+const p = kind === 'legal' ? d.legal : d.privacy;
+const updated = kind === 'privacy' ? d.privacy.updated : undefined;
+const vars = { cookies: url(pathFor(lang, 'cookies')), privacy: url(pathFor(lang, 'privacy')), contact: url(pathFor(lang, 'contact')) };
+---
+<Base lang={lang} title={p.title} description={p.description} alternates={alt}>
+  <section class="page-head">
+    <div class="wrap narrow">
+      <h1>{p.h1}</h1>
+      {updated && <p class="muted">{updated}</p>}
+    </div>
+  </section>
+  <section class="tight" style="padding-top:0">
+    <div class="wrap narrow prose">
+      {p.sections.map((s) => (
+        <>
+          <h2>{s.h}</h2>
+          {s.p.map((x) => <p set:html={fill(x, vars)} />)}
+        </>
+      ))}
+    </div>
+  </section>
+</Base>

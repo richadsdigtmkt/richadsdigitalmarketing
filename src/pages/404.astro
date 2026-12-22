@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import { LANGS } from '../config';
+import { DICTS, url } from '../lib/i18n';
+const d = DICTS.es;
+const alt = Object.fromEntries(LANGS.map((l) => [l, `/${l}/`])) as Record<(typeof LANGS)[number], string>;
+---
+<Base lang="es" title={`${d.ui.notFoundTitle} | RichAds`} description={d.ui.notFoundText} alternates={alt} noindex>
+  <section class="page-head">
+    <div class="wrap narrow">
+      <h1>{d.ui.notFoundTitle}</h1>
+      <p class="lead">{d.ui.notFoundText}</p>
+      <div class="actions">
+        {LANGS.map((l) => <a class="btn ghost" href={url(`/${l}/`)} lang={l}>{DICTS[l].ui.notFoundBack}</a>)}
+      </div>
+    </div>
+  </section>
+</Base>

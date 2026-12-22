@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../CtaBand.astro';
+import type { Lang } from '../../config';
+import { DICTS, pathFor, url } from '../../lib/i18n';
+import { businessSchema } from '../../lib/schema';
+interface Props { lang: Lang; alt: Record<Lang, string> }
+const { lang, alt } = Astro.props;
+const d = DICTS[lang];
+---
+<Base lang={lang} title={`${d.ui.nav.services} | RichAds Digital Marketing`} description={d.home.servicesLead} alternates={alt} schema={businessSchema(d)} active="services">
+  <section class="page-head">
+    <div class="wrap">
+      <h1>{d.ui.nav.services}</h1>
+      <p class="lead">{d.home.servicesLead}</p>
+    </div>
+  </section>
+  <section class="tight">
+    <div class="wrap grid">
+      {d.services.map((s) => (
+        <a class="card svc" href={url(pathFor(lang, 'services', s.id))}>
+          <h3>{s.name}</h3>
+          <p>{s.card}</p>
+          <span class="more">{d.ui.moreInfo} →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <h2>{d.home.howTitle}</h2>
+      <div class="steps">
+        {d.home.steps.map((s) => <div class="card step"><h3>{s.h}</h3><p>{s.p}</p></div>)}
+      </div>
+      <p class="note" style="margin-top:18px">{d.home.reportingNote}</p>
+    </div>
+  </section>
+  <section class="tight"><div class="wrap"><CtaBand lang={lang} /></div></section>
+</Base>

@@ -1,0 +1,18 @@
+---
+import type { Lang } from '../config';
+import { WHATSAPP } from '../config';
+import { DICTS, pathFor, url, waUrl } from '../lib/i18n';
+interface Props { lang: Lang; title?: string; text?: string }
+const { lang } = Astro.props;
+const d = DICTS[lang];
+const title = Astro.props.title ?? d.home.ctaTitle;
+const text = Astro.props.text ?? d.home.ctaText;
+---
+<div class="cta-band">
+  <h2>{title}</h2>
+  <p>{text}</p>
+  <div class="actions">
+    <a class="btn" href={url(pathFor(lang, 'contact'))}>{d.ui.ctaPrimary}</a>
+    <a class="btn wa" href={waUrl(d, WHATSAPP)} target="_blank" rel="noopener" data-wa>{d.ui.whatsapp}</a>
+  </div>
+</div>

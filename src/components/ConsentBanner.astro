@@ -1,0 +1,104 @@
+---
+// Banner de cookies propio: aceptar y rechazar con el mismo peso, en la primera capa.
+// Estadística = GA4 (analytics_storage). Marketing = Google Ads (ad_storage, ad_user_data, ad_personalization).
+import { GTM_ID, CONSENT_KEY } from '../config';
+import type { Dict } from '../i18n/types';
+import { fill, pathFor, url } from '../lib/i18n';
+import type { Lang } from '../config';
+
+interface Props { d: Dict; lang: Lang }
+const { d, lang } = Astro.props;
+const c = d.cookie;
+const text = fill(c.text, {
+  privacy: `<a href="${url(pathFor(lang, 'privacy'))}">${c.privacyLink}</a>`,
+  cookies: `<a href="${url(pathFor(lang, 'cookies'))}">${c.cookiesLink}</a>`,
+});
+---
+{GTM_ID && (
+  <div class="cb" id="cookieBanner" role="dialog" aria-modal="false" aria-labelledby="cbTitle" hidden>
+    <div class="cb-box">
+      <strong id="cbTitle">{c.title}</strong>
+      <p set:html={text} />
+      <div class="cb-details" id="cbDetails" hidden>
+        <label><input type="checkbox" checked disabled /> <span set:html={c.necessary} /></label>
+        <label><input type="checkbox" id="cbStats" /> <span set:html={c.statistics} /></label>
+        <label><input type="checkbox" id="cbMarketing" /> <span set:html={c.marketing} /></label>
+      </div>
+      <div class="cb-actions">
+        <button type="button" class="btn" id="cbAccept">{c.accept}</button>
+        <button type="button" class="btn" id="cbReject">{c.reject}</button>
+        <button type="button" class="btn ghost" id="cbSettings">{c.settings}</button>
+        <button type="button" class="btn ghost" id="cbSave" hidden>{c.save}</button>
+      </div>
+    </div>
+  </div>
+)}
+
+{GTM_ID && (
+  <script is:inline define:vars={{ KEY: CONSENT_KEY }}>
+    (function () {
+      var el = document.getElementById('cookieBanner');
+      if (!el) return;
+      var $ = function (id) { return document.getElementById(id); };
+      function read() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
+      function clearTracking() {
+        var host = location.hostname.split('.');
+        document.cookie.split(';').forEach(function (c) {
+          var name = c.split('=')[0].trim();
+          if (!/^(_ga|_gid|_gcl|_fbp|_fbc|_clck|_clsk|_uet)/.test(name)) return;
+          for (var i = 0; i < host.length - 1; i++) {
+            document.cookie = name + '=; Max-Age=0; path=/; domain=' + host.slice(i).join('.');
+          }
+          document.cookie = name + '=; Max-Age=0; path=/';
+        });
+      }
+      function save(s, m) {
+        var prev = read();
+        try { localStorage.setItem(KEY, JSON.stringify({ v: 1, s: !!s, m: !!m, t: new Date().toISOString() })); } catch (e) {}
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('consent', 'update', {
+          analytics_storage: s ? 'granted' : 'denied',
+          ad_storage: m ? 'granted' : 'denied',
+          ad_user_data: m ? 'granted' : 'denied',
+          ad_personalization: m ? 'granted' : 'denied',
+        });
+        dataLayer.push({ event: 'consent_update', consent_statistics: !!s, consent_marketing: !!m });
+        if (prev && ((prev.s && !s) || (prev.m && !m))) clearTracking();
+        el.hidden = true;
+      }
+      function open(showDetails) {
+        var c = read();
+        $('cbStats').checked = !!(c && c.s);
+        $('cbMarketing').checked = !!(c && c.m);
+        $('cbDetails').hidden = !showDetails;
+        $('cbSave').hidden = !showDetails;
+        $('cbSettings').hidden = !!showDetails;
+        el.hidden = false;
+      }
+      $('cbAccept').addEventListener('click', function () { save(true, true); });
+      $('cbReject').addEventListener('click', function () { save(false, false); });
+      $('cbSettings').addEventListener('click', function () { open(true); });
+      $('cbSave').addEventListener('click', function () { save($('cbStats').checked, $('cbMarketing').checked); });
+      document.querySelectorAll('[data-cookie-settings]').forEach(function (b) {
+        b.addEventListener('click', function (e) { e.preventDefault(); open(true); });
+      });
+      if (!read()) open(false);
+    })();
+  </script>
+)}
+
+<style>
+  .cb { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(10,12,22,.45); pointer-events: none; }
+  .cb[hidden] { display: none; }
+  .cb-box { pointer-events: auto; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 20px 60px rgba(10,12,22,.35); padding: 24px 26px; max-width: 560px; width: 100%; max-height: calc(100vh - 32px); overflow-y: auto; }
+  .cb-box strong { font-family: var(--head); font-size: 24px; letter-spacing: .01em; }
+  .cb-box p { margin: 6px 0 12px; font-size: 15px; color: var(--muted); }
+  .cb-details { display: grid; gap: 8px; margin: 0 0 14px; font-size: 15px; }
+  .cb-details[hidden] { display: none; }
+  .cb-details label { display: flex; gap: 8px; align-items: flex-start; }
+  .cb-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .cb-actions .btn { font-size: 15px; padding: 11px 18px; }
+  .cb-actions .btn:not(.ghost) { flex: 1 1 180px; }
+  .cb-actions [hidden] { display: none; }
+</style>

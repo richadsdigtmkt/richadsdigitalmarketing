@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../CtaBand.astro';
+import { SITE, WHATSAPP, type Lang } from '../../config';
+import type { ServiceId } from '../../i18n/types';
+import { DICTS, pathFor, url, waUrl } from '../../lib/i18n';
+import { serviceSchema } from '../../lib/schema';
+interface Props { lang: Lang; alt: Record<Lang, string>; id: ServiceId }
+const { lang, alt, id } = Astro.props;
+const d = DICTS[lang];
+const s = d.services.find((x) => x.id === id)!;
+const others = d.services.filter((x) => x.id !== id);
+const contactHref = `${url(pathFor(lang, 'contact'))}?s=${s.id}`;
+const schema = [
+  serviceSchema(d, s.h1, s.description, `${SITE}${pathFor(lang, 'services', id)}`),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'RichAds', item: `${SITE}${pathFor(lang, 'home')}` },
+      { '@type': 'ListItem', position: 2, name: d.ui.nav.services, item: `${SITE}${pathFor(lang, 'services')}` },
+      { '@type': 'ListItem', position: 3, name: s.name, item: `${SITE}${pathFor(lang, 'services', id)}` },
+    ],
+  },
+];
+---
+<Base lang={lang} title={s.title} description={s.description} alternates={alt} schema={schema} active="services">
+  <section class="page-head">
+    <div class="wrap narrow">
+      <a class="eyebrow" style="text-decoration:none" href={url(pathFor(lang, 'services'))}>{d.ui.nav.services}</a>
+      <h1>{s.h1}</h1>
+      <p class="lead">{s.lead}</p>
+      <div class="actions">
+        <a class="btn" href={contactHref}>{s.cta}</a>
+        <a class="btn wa" href={waUrl(d, WHATSAPP)} target="_blank" rel="noopener" data-wa>{d.ui.whatsapp}</a>
+      </div>
+    </div>
+  </section>
+  <section class="tight">
+    <div class="wrap two">
+      <div class="card">
+        <h2 style="font-size:30px">{s.forWhoTitle}</h2>
+        <ul class="dots">{s.forWho.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <div class="card">
+        <h2 style="font-size:30px">{s.includesTitle}</h2>
+        <ul class="ticks">{s.includes.map((x) => <li>{x}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+  {s.how && (
+    <section class="tight">
+      <div class="wrap narrow">
+        <h2 style="font-size:30px">{s.howTitle}</h2>
+        <ol class="how">{s.how.map((x) => <li>{x}</li>)}</ol>
+        {s.note && <p class="note" set:html={s.note} />}
+      </div>
+    </section>
+  )}
+  {!s.how && s.note && <section class="tight"><div class="wrap narrow"><p class="note" set:html={s.note} /></div></section>}
+  <section class="tight"><div class="wrap"><CtaBand lang={lang} /></div></section>
+  <section class="tight">
+    <div class="wrap">
+      <h2 style="font-size:30px">{d.ui.otherServices}</h2>
+      <div class="grid">
+        {others.map((o) => (
+          <a class="card svc" href={url(pathFor(lang, 'services', o.id))}>
+            <h3>{o.name}</h3>
+            <p>{o.card}</p>
+            <span class="more">{d.ui.moreInfo} →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .how { padding-left: 22px; margin: 0 0 18px; }
+  .how li { padding: 4px 0; }
+  .how li::marker { font-weight: 700; color: var(--wine); }
+</style>

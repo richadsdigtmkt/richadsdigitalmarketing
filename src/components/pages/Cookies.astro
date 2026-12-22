@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import { GTM_ID, type Lang } from '../../config';
+import { DICTS, fill, pathFor, url } from '../../lib/i18n';
+interface Props { lang: Lang; alt: Record<Lang, string> }
+const { lang, alt } = Astro.props;
+const d = DICTS[lang];
+const c = d.cookies;
+const vars = { privacy: url(pathFor(lang, 'privacy')) };
+---
+<Base lang={lang} title={c.title} description={c.description} alternates={alt}>
+  <section class="page-head">
+    <div class="wrap narrow">
+      <h1>{c.h1}</h1>
+      <p class="muted">{d.privacy.updated}</p>
+    </div>
+  </section>
+  <section class="tight" style="padding-top:0">
+    <div class="wrap narrow prose">
+      {c.intro.map((x) => <p set:html={fill(x, vars)} />)}
+      {GTM_ID && <p><a class="btn ghost" href="#" data-cookie-settings>{d.ui.footerSettings}</a></p>}
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>{c.tableHead.name}</th><th>{c.tableHead.provider}</th><th>{c.tableHead.purpose}</th><th>{c.tableHead.duration}</th><th>{c.tableHead.type}</th></tr></thead>
+          <tbody>{c.rows.map((r) => <tr><td><code>{r.name}</code></td><td>{r.provider}</td><td>{r.purpose}</td><td>{r.duration}</td><td>{r.type}</td></tr>)}</tbody>
+        </table>
+      </div>
+      {c.after.map((s) => (
+        <>
+          <h2>{s.h}</h2>
+          {s.p.map((x) => <p set:html={fill(x, vars)} />)}
+        </>
+      ))}
+    </div>
+  </section>
+</Base>

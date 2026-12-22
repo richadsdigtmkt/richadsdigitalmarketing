@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../CtaBand.astro';
+import { CLIENTS, type Lang } from '../../config';
+import { DICTS, url } from '../../lib/i18n';
+import { personSchema } from '../../lib/schema';
+interface Props { lang: Lang; alt: Record<Lang, string> }
+const { lang, alt } = Astro.props;
+const d = DICTS[lang];
+const a = d.about;
+---
+<Base lang={lang} title={a.title} description={a.description} alternates={alt} schema={personSchema(d)} active="about">
+  <section class="page-head">
+    <div class="wrap about-row" style="grid-template-columns: 1fr 260px; align-items:start">
+      <div>
+        <h1>{a.h1}</h1>
+        <p class="lead">{a.lead}</p>
+        <div class="prose">{a.paragraphs.map((p) => <p>{p}</p>)}</div>
+      </div>
+      <picture>
+        <source type="image/webp" srcset={`${url('/img/ricard-300.webp')} 300w, ${url('/img/ricard-600.webp')} 600w`} sizes="260px" />
+        <img src={url('/img/ricard-600.jpg')} width="600" height="746" alt="Ricard Rodríguez Parra" />
+      </picture>
+    </div>
+  </section>
+  <section class="tight">
+    <div class="wrap two">
+      <div class="card">
+        <h2 style="font-size:30px">{a.factsTitle}</h2>
+        <ul class="ticks">{a.facts.map((f) => <li>{f}</li>)}</ul>
+      </div>
+      <div class="card">
+        <h2 style="font-size:30px">{a.notTitle}</h2>
+        <p class="muted" style="margin:0">{a.notText}</p>
+      </div>
+    </div>
+  </section>
+  <section class="tight">
+    <div class="wrap">
+      <h2 style="font-size:30px">{a.clientsTitle}</h2>
+      <p class="muted">{a.clientsLead}</p>
+      <ul class="clients">{CLIENTS.map((c) => <li>{c}</li>)}</ul>
+    </div>
+  </section>
+  <section class="tight"><div class="wrap"><CtaBand lang={lang} /></div></section>
+</Base>

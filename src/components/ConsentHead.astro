@@ -1,0 +1,45 @@
+---
+// Consent Mode v2 + Google Tag Manager. Todo denegado por defecto; si el visitante ya eligió,
+// se aplica su elección antes de cargar GTM. Mismo sistema que Tracking-Check.
+import { GTM_ID, CONSENT_KEY } from '../config';
+---
+{GTM_ID && (
+  <>
+    <script is:inline define:vars={{ key: CONSENT_KEY }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        functionality_storage: 'granted',
+        security_storage: 'granted',
+        wait_for_update: 500,
+      });
+      gtag('set', 'ads_data_redaction', true);
+      try {
+        var c = JSON.parse(localStorage.getItem(key) || 'null');
+        if (c && c.v === 1) {
+          gtag('consent', 'update', {
+            analytics_storage: c.s ? 'granted' : 'denied',
+            ad_storage: c.m ? 'granted' : 'denied',
+            ad_user_data: c.m ? 'granted' : 'denied',
+            ad_personalization: c.m ? 'granted' : 'denied',
+          });
+          dataLayer.push({ event: 'consent_ready', consent_statistics: !!c.s, consent_marketing: !!c.m });
+        }
+      } catch (e) {}
+    </script>
+    <script is:inline define:vars={{ id: GTM_ID }}>
+      (function (w, d, s, l, i) {
+        w[l] = w[l] || [];
+        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+        var f = d.getElementsByTagName(s)[0], j = d.createElement(s);
+        j.async = true;
+        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i;
+        f.parentNode.insertBefore(j, f);
+      })(window, document, 'script', 'dataLayer', id);
+    </script>
+  </>
+)}
