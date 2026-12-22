@@ -7,7 +7,7 @@ service: ai
 draft: true
 ---
 
-Muchos dueños de PYMES me cuentan lo mismo: han probado ChatGPT para escribir publicaciones o anuncios, el resultado sonaba a cualquier empresa y lo han dejado. La herramienta no sabía nada de su negocio, y con esa base cualquier texto sale genérico.
+Pruebas ChatGPT para escribir una publicación o un anuncio, el resultado suena a cualquier empresa y lo dejas. Pasa porque la herramienta no sabe nada de tu negocio, y con esa base cualquier texto sale genérico.
 
 En este artículo te explico por dónde empezaría yo si llevas el marketing tú mismo o con un equipo pequeño.
 
