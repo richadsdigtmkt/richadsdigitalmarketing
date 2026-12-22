@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../CtaBand.astro';
+import AuthorBox from '../AuthorBox.astro';
 import { SITE, WHATSAPP, type Lang } from '../../config';
 import type { ServiceId } from '../../i18n/types';
 import { DICTS, pathFor, url, waUrl } from '../../lib/i18n';
@@ -58,6 +59,7 @@ const schema = [
     </section>
   )}
   {!s.how && s.note && <section class="tight"><div class="wrap narrow"><p class="note" set:html={s.note} /></div></section>}
+  <section class="tight"><div class="wrap narrow"><AuthorBox lang={lang} /></div></section>
   <section class="tight"><div class="wrap"><CtaBand lang={lang} /></div></section>
   <section class="tight">
     <div class="wrap">

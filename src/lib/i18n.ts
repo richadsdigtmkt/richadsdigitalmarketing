@@ -7,7 +7,7 @@ import { en } from '../i18n/en';
 
 export const DICTS: Record<Lang, Dict> = { es, ca, de, en };
 
-export type PageKey = 'home' | 'services' | 'about' | 'contact' | 'legal' | 'privacy' | 'cookies';
+export type PageKey = 'home' | 'services' | 'cases' | 'about' | 'contact' | 'legal' | 'privacy' | 'cookies';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 

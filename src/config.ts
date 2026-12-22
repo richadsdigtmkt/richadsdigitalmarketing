@@ -36,4 +36,9 @@ export const CLIENTS = ['Betten', 'Graphodata', 'Zürich Laser', 'Data Unit', 'K
 
 export const LINKS = {
   trackingCheck: 'https://tracking-check.de/',
+  linkedin: 'https://www.linkedin.com/in/ricardworks/',
+  fiverr: 'https://www.fiverr.com/richadsdigmkt',
 };
+
+// Valoración en Fiverr (comprobada el 22/12/2026 con el conector de Fiverr). Actualizar de vez en cuando.
+export const FIVERR = { rating: '4,9', ratingEn: '4.9', reviews: 131, level: 'Pro · Top Rated' };

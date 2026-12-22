@@ -5,7 +5,7 @@ import '@fontsource/barlow-condensed/700.css';
 import '../styles/global.css';
 import ConsentHead from '../components/ConsentHead.astro';
 import ConsentBanner from '../components/ConsentBanner.astro';
-import { BRAND, OWNER, GTM_ID, LANGS, WHATSAPP, CONTACT_EMAIL, PHONE, ADDRESS, type Lang } from '../config';
+import { BRAND, OWNER, GTM_ID, LANGS, WHATSAPP, CONTACT_EMAIL, PHONE, ADDRESS, LINKS, type Lang } from '../config';
 import { DICTS, pathFor, url, waUrl } from '../lib/i18n';
 
 interface Props {
@@ -15,7 +15,7 @@ interface Props {
   alternates: Record<Lang, string>;
   schema?: Record<string, unknown> | Record<string, unknown>[];
   noindex?: boolean;
-  active?: 'services' | 'about' | 'contact';
+  active?: 'services' | 'cases' | 'about' | 'contact';
 }
 const { lang, title, description, alternates, schema, noindex = false, active } = Astro.props;
 const d = DICTS[lang];
@@ -24,6 +24,7 @@ const ogImage = new URL(url('/img/og.jpg'), Astro.site).href;
 const year = new Date().getFullYear();
 const nav = [
   { key: 'services', href: url(pathFor(lang, 'services')), label: d.ui.nav.services },
+  { key: 'cases', href: url(pathFor(lang, 'cases')), label: d.ui.nav.cases },
   { key: 'about', href: url(pathFor(lang, 'about')), label: d.ui.nav.about },
 ];
 ---
@@ -96,7 +97,9 @@ const nav = [
       <div>
         <p class="foot-h">{BRAND}</p>
         <ul class="foot-list">
+          <li><a href={url(pathFor(lang, 'cases'))}>{d.ui.nav.cases}</a></li>
           <li><a href={url(pathFor(lang, 'about'))}>{d.ui.nav.about}</a></li>
+          <li><a href={LINKS.linkedin} target="_blank" rel="noopener me">LinkedIn</a></li>
           <li><a href={url(pathFor(lang, 'contact'))}>{d.ui.nav.contact}</a></li>
           <li><a href={url(pathFor(lang, 'legal'))}>{d.ui.footerLegal}</a></li>
           <li><a href={url(pathFor(lang, 'privacy'))}>{d.ui.footerPrivacy}</a></li>

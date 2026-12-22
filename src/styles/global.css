@@ -61,6 +61,10 @@ section.alt { background: #fff; border-top: 1px solid var(--line); border-bottom
 .btn.ghost:hover { background: #fff; color: var(--ink); }
 .btn.wa { background: var(--wa); }
 .btn.wa:hover { background: #178a45; }
+.btn.li { background: #0a66c2; }
+.btn.fv { background: #1dbf73; }
+.btn.fv:hover { background: #179c5e; }
+.btn.li:hover { background: #084f96; }
 .btn:disabled { opacity: .6; cursor: wait; }
 .actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 

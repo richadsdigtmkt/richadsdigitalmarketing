@@ -1,8 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../CtaBand.astro';
-import { CLIENTS, WHATSAPP, type Lang } from '../../config';
-import { DICTS, pathFor, url, waUrl } from '../../lib/i18n';
+import CaseCard from '../CaseCard.astro';
+import { CLIENTS, LINKS, type Lang } from '../../config';
+import { DICTS, pathFor, url } from '../../lib/i18n';
 import { businessSchema } from '../../lib/schema';
 interface Props { lang: Lang; alt: Record<Lang, string> }
 const { lang, alt } = Astro.props;
@@ -18,7 +19,7 @@ const h = d.home;
         <p class="lead">{h.lead}</p>
         <div class="actions">
           <a class="btn" href={url(pathFor(lang, 'contact'))}>{d.ui.ctaPrimary}</a>
-          <a class="btn ghost" href={url(pathFor(lang, 'services'))}>{h.ctaSecondary}</a>
+          <a class="btn ghost" href={url(pathFor(lang, 'cases'))}>{h.ctaSecondary}</a>
         </div>
       </div>
       <div class="hero-photo">
@@ -35,7 +36,17 @@ const h = d.home;
     </div>
   </section>
 
-  <section class="alt" id="services">
+  <section class="alt">
+    <div class="wrap">
+      <h2>{h.modesTitle}</h2>
+      <p class="lead">{h.modesLead}</p>
+      <div class="modes">
+        {h.modes.map((m) => <div class="card mode"><span class="mode-tag">{m.tag}</span><h3>{m.h}</h3><p>{m.p}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
     <div class="wrap">
       <h2>{h.servicesTitle}</h2>
       <p class="lead">{h.servicesLead}</p>
@@ -48,6 +59,17 @@ const h = d.home;
           </a>
         ))}
       </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <h2>{h.casesTitle}</h2>
+      <p class="lead">{h.casesLead}</p>
+      <div class="grid">
+        {d.cases.items.slice(0, 3).map((x) => <CaseCard c={x} labels={d.cases.labels} compact />)}
+      </div>
+      <p style="margin-top:18px"><a class="btn ghost" href={url(pathFor(lang, 'cases'))}>{h.casesLink}</a></p>
     </div>
   </section>
 
@@ -73,13 +95,17 @@ const h = d.home;
   <section>
     <div class="wrap about-row">
       <picture>
-        <source type="image/webp" srcset={url('/img/ricard-300.webp')} />
-        <img src={url('/img/ricard-300.jpg')} width="300" height="373" alt="Ricard Rodríguez Parra" loading="lazy" />
+        <source type="image/webp" srcset={`${url('/img/ricard-portrait-400.webp')} 400w, ${url('/img/ricard-portrait-800.webp')} 800w`} sizes="220px" />
+        <img src={url('/img/ricard-portrait-400.jpg')} width="400" height="500" alt="Ricard Rodríguez Parra" />
       </picture>
       <div>
         <h2>{h.aboutTitle}</h2>
         <p class="lead" style="margin-bottom:18px">{h.aboutText}</p>
-        <a class="btn ghost" href={url(pathFor(lang, 'about'))}>{h.aboutLink}</a>
+        <div class="actions">
+          <a class="btn ghost" href={url(pathFor(lang, 'about'))}>{h.aboutLink}</a>
+          <a class="btn li" href={LINKS.linkedin} target="_blank" rel="noopener me">LinkedIn</a>
+          <a class="btn fv" href={LINKS.fiverr} target="_blank" rel="noopener">{d.ui.fiverr}</a>
+        </div>
       </div>
     </div>
   </section>
@@ -88,3 +114,10 @@ const h = d.home;
     <div class="wrap"><CtaBand lang={lang} /></div>
   </section>
 </Base>
+
+<style>
+  .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .mode p { color: var(--muted); margin: 0; font-size: 16px; }
+  .mode-tag { display: inline-block; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #fff; background: var(--grad); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
+  @media (max-width: 820px) { .modes { grid-template-columns: 1fr; } }
+</style>

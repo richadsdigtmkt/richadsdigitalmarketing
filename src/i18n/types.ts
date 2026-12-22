@@ -1,4 +1,4 @@
-export type ServiceId = 'google-ads' | 'audit' | 'tracking' | 'leads' | 'cro' | 'consulting' | 'ai';
+export type ServiceId = 'ai' | 'ads' | 'seo' | 'tracking' | 'leads' | 'cro' | 'social' | 'consulting';
 
 export interface Service {
   id: ServiceId;
@@ -19,6 +19,21 @@ export interface Service {
   cta: string;
 }
 
+export interface CaseStudy {
+  client?: string; // nombre del cliente (solo clientes aprobados)
+  url?: string;
+  image?: string; // nombre base en public/img, p. ej. case-konsolen
+  ai?: string; // cómo se usó la IA
+  tools?: string[];
+  sector: string;
+  market: string;
+  services: string;
+  title: string;
+  situation: string;
+  work: string;
+  result: string;
+}
+
 export interface Section {
   h: string;
   p: string[]; // párrafos; se admite HTML sencillo (enlaces, <b>, <br>)
@@ -28,10 +43,13 @@ export interface Dict {
   lang: string;
   locale: string; // og:locale
   langName: string;
-  routes: { services: string; about: string; contact: string; legal: string; privacy: string; cookies: string };
+  routes: { services: string; cases: string; about: string; contact: string; legal: string; privacy: string; cookies: string };
   ui: {
     skip: string;
-    nav: { services: string; about: string; contact: string };
+    nav: { services: string; cases: string; about: string; contact: string };
+    linkedin: string;
+    fiverr: string;
+    fiverrShort: string;
     navLabel: string;
     langLabel: string;
     ctaPrimary: string;
@@ -70,8 +88,14 @@ export interface Dict {
     lead: string;
     ctaSecondary: string;
     facts: { value: string; label: string }[];
+    modesTitle: string;
+    modesLead: string;
+    modes: { h: string; p: string; tag: string }[];
     servicesTitle: string;
     servicesLead: string;
+    casesTitle: string;
+    casesLead: string;
+    casesLink: string;
     howTitle: string;
     howLead: string;
     steps: { h: string; p: string }[];
@@ -96,6 +120,22 @@ export interface Dict {
     clientsLead: string;
     notTitle: string;
     notText: string;
+    linkedinText: string;
+  };
+  cases: {
+    title: string;
+    description: string;
+    h1: string;
+    lead: string;
+    labels: { situation: string; work: string; result: string; ai: string; tools: string };
+    note: string;
+    items: CaseStudy[];
+    moreTitle: string;
+    moreLead: string;
+    more: CaseStudy[];
+    aiTitle: string;
+    aiLead: string;
+    aiPoints: { h: string; p: string }[];
   };
   contact: {
     title: string;

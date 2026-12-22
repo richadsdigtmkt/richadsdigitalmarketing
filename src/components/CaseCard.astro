@@ -1,0 +1,49 @@
+---
+import type { CaseStudy } from '../i18n/types';
+import { url } from '../lib/i18n';
+interface Props { c: CaseStudy; labels: { situation: string; work: string; result: string; ai: string; tools: string }; compact?: boolean; wide?: boolean }
+const { c, labels, compact = false, wide = false } = Astro.props;
+const short = (t: string) => (t.length <= 170 ? t : t.slice(0, t.lastIndexOf(' ', 165)) + '…');
+---
+<article class:list={['card', 'case', { wide }]}>
+  {c.image && (
+    <a class="case-img" href={c.url} target="_blank" rel="noopener" aria-label={c.client}>
+      <picture>
+        <source type="image/webp" srcset={`${url(`/img/${c.image}-640.webp`)}`} />
+        <img src={url(`/img/${c.image}-640.jpg`)} alt={c.client ?? c.title} loading="lazy" width="640" height="300" />
+      </picture>
+    </a>
+  )}
+  <div class="case-body">
+    <p class="case-meta">{c.client && <b>{c.client} · </b>}{c.sector} · {c.market}</p>
+    <h3>{c.title}</h3>
+    {!compact && <><p class="case-l">{labels.situation}</p><p>{c.situation}</p><p class="case-l">{labels.work}</p><p>{c.work}</p></>}
+    {c.ai && <div class="case-ai"><p class="case-l">{labels.ai}</p><p>{compact ? short(c.ai) : c.ai}</p></div>}
+    {!compact && c.tools && <p class="case-tools">{c.tools.map((t) => <span>{t}</span>)}</p>}
+    <p class="case-l">{labels.result}</p>
+    <p class="case-result">{c.result}</p>
+  </div>
+</article>
+
+<style>
+  .case { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+  .case-img { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #eceef3; border-bottom: 1px solid var(--line); }
+  .case-img img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform .3s; }
+  .case-img:hover img { transform: scale(1.03); }
+  .case-body { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
+  .case-meta { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--wine); margin: 0 0 8px; }
+  .case-meta b { color: var(--ink); }
+  .case p { margin: 0 0 10px; color: var(--muted); font-size: 16px; }
+  .case .case-l { font-size: 12.5px; font-weight: 700; color: var(--ink); text-transform: uppercase; letter-spacing: .06em; margin: 8px 0 3px; }
+  .case-ai { background: linear-gradient(135deg, rgba(91,42,134,.07), rgba(233,160,74,.10)); border-radius: 10px; padding: 10px 14px 4px; margin: 6px 0 6px; }
+  .case-ai .case-l { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .case-ai p:not(.case-l) { color: var(--ink-2); }
+  .case-tools { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px !important; }
+  .case-tools span { font-size: 13px; background: #f0f1f4; border-radius: 999px; padding: 3px 10px; color: var(--ink-2); }
+  .case .case-result { color: var(--ink); font-weight: 600; border-left: 3px solid var(--coral); padding-left: 10px; margin-top: auto; }
+  @media (min-width: 900px) {
+    .case.wide { flex-direction: row; }
+    .case.wide .case-img { flex: 0 0 42%; aspect-ratio: 4 / 3; align-self: flex-start; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); border-radius: 0 0 12px 0; }
+    .case.wide .case-img img { object-position: center top; }
+  }
+</style>

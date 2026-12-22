@@ -1,0 +1,27 @@
+---
+import type { Lang } from '../config';
+import { LINKS } from '../config';
+import { DICTS, pathFor, url } from '../lib/i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = DICTS[lang];
+---
+<div class="author card">
+  <picture>
+    <source type="image/webp" srcset={url('/img/ricard-head-200.webp')} />
+    <img src={url('/img/ricard-head-200.jpg')} width="200" height="200" alt="Ricard Rodríguez Parra" loading="lazy" />
+  </picture>
+  <div>
+    <p class="author-name">Ricard Rodríguez Parra</p>
+    <p class="muted">{d.home.aboutText}</p>
+    <p class="author-links"><a href={url(pathFor(lang, 'about'))}>{d.home.aboutLink}</a> · <a href={LINKS.linkedin} target="_blank" rel="noopener me">LinkedIn</a> · <a href={LINKS.fiverr} target="_blank" rel="noopener">{d.ui.fiverr}</a></p>
+  </div>
+</div>
+<style>
+  .author { display: flex; gap: 20px; align-items: center; }
+  .author img { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; flex: none; }
+  .author p { margin: 0 0 6px; font-size: 15.5px; }
+  .author-name { font-family: var(--head); font-size: 24px !important; font-weight: 700; }
+  .author-links { font-size: 14.5px !important; }
+  @media (max-width: 560px) { .author { flex-direction: column; align-items: flex-start; } }
+</style>

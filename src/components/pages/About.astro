@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../CtaBand.astro';
-import { CLIENTS, type Lang } from '../../config';
+import { CLIENTS, LINKS, type Lang } from '../../config';
 import { DICTS, url } from '../../lib/i18n';
 import { personSchema } from '../../lib/schema';
 interface Props { lang: Lang; alt: Record<Lang, string> }
@@ -16,10 +16,12 @@ const a = d.about;
         <h1>{a.h1}</h1>
         <p class="lead">{a.lead}</p>
         <div class="prose">{a.paragraphs.map((p) => <p>{p}</p>)}</div>
+        <p class="actions"><a class="btn li" href={LINKS.linkedin} target="_blank" rel="noopener me">{d.ui.linkedin}</a><a class="btn fv" href={LINKS.fiverr} target="_blank" rel="noopener">{d.ui.fiverr}</a></p>
+        <p class="muted small">{a.linkedinText}</p>
       </div>
       <picture>
-        <source type="image/webp" srcset={`${url('/img/ricard-300.webp')} 300w, ${url('/img/ricard-600.webp')} 600w`} sizes="260px" />
-        <img src={url('/img/ricard-600.jpg')} width="600" height="746" alt="Ricard Rodríguez Parra" />
+        <source type="image/webp" srcset={`${url('/img/ricard-portrait-400.webp')} 400w, ${url('/img/ricard-portrait-800.webp')} 800w`} sizes="260px" />
+        <img src={url('/img/ricard-portrait-800.jpg')} width="800" height="1000" alt="Ricard Rodríguez Parra" />
       </picture>
     </div>
   </section>
