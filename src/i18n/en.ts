@@ -102,6 +102,18 @@ export const en: Dict = {
       uivana: "His work was very fast and professional. He quickly analysed the campaigns' needs and put together a very sound strategic plan.",
     },
   },
+  blog: {
+    nav: "Blog",
+    title: "Digital marketing and AI blog for SMEs | Ricard Rodríguez",
+    description: "Practical articles on AI in marketing, online advertising, SEO, tracking and measurement, written for SMEs.",
+    h1: "Blog",
+    lead: "Practical articles on AI, advertising, SEO and measurement for SMEs that want to understand their marketing or run it themselves.",
+    read: "Read article",
+    minutes: "min read",
+    updated: "Updated on",
+    service: "Related service",
+    related: "Related articles",
+  },
   about: {
     title: 'About | Ricard Rodríguez, RichAds Digital Marketing',
     description: 'Ricard Rodríguez Parra, performance marketing specialist since 2018. Paid ads, SEO and GEO, tracking, CRO and AI for SMEs.',
@@ -323,7 +335,7 @@ export const en: Dict = {
     {
       id: 'ads', slug: 'online-advertising', name: 'Online advertising',
       card: 'Campaigns on Google Ads, ChatGPT Ads, Meta, Microsoft, Reddit and LinkedIn, focused on real enquiries and sales.',
-      title: 'Online advertising for SMEs: Google Ads, ChatGPT Ads, Meta and more | Ricard Rodríguez',
+      title: 'Online advertising for SMEs: Google Ads and more | Ricard Rodríguez',
       description: 'Setup and management of Google Ads, ChatGPT Ads, Meta Ads, Microsoft Ads, Reddit Ads and LinkedIn Ads campaigns for SMEs, with enquiry and sales measurement.',
       h1: 'Online advertising',
       lead: 'I build and manage campaigns on the platforms where your customers are, always with proper measurement so you know which enquiries and sales each euro brings. It can be full management or a setup you then run yourself with my support.',

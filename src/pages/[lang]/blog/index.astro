@@ -1,0 +1,38 @@
+---
+import Base from '../../../layouts/Base.astro';
+import CtaBand from '../../../components/CtaBand.astro';
+import { LANGS, type Lang } from '../../../config';
+import { DICTS, pathFor, url } from '../../../lib/i18n';
+import { getPosts, postSlug, postLang, minutes } from '../../../lib/blog';
+import { breadcrumbSchema } from '../../../lib/schema';
+
+export async function getStaticPaths() {
+  const langs = [...new Set((await getPosts()).map(postLang))];
+  return langs.map((lang) => ({ params: { lang }, props: { langs } }));
+}
+const lang = Astro.params.lang as Lang;
+const { langs } = Astro.props;
+const d = DICTS[lang];
+const posts = await getPosts(lang);
+const alt = Object.fromEntries(LANGS.map((l) => [l, langs.includes(l) ? `/${l}/blog/` : `/${l}/`])) as Record<Lang, string>;
+const fmt = new Intl.DateTimeFormat(d.lang, { dateStyle: 'long', timeZone: 'Europe/Madrid' });
+---
+<Base lang={lang} title={d.blog.title} description={d.blog.description} alternates={alt} available={langs} active="blog"
+  schema={breadcrumbSchema([{ name: 'RichAds', path: pathFor(lang, 'home') }, { name: d.blog.nav, path: `/${lang}/blog/` }])}>
+  <section class="page-head">
+    <div class="wrap"><h1>{d.blog.h1}</h1><p class="lead">{d.blog.lead}</p></div>
+  </section>
+  <section class="tight">
+    <div class="wrap grid">
+      {posts.map((p) => (
+        <a class="card svc" href={url(`/${lang}/blog/${postSlug(p)}/`)}>
+          <span class="muted small">{fmt.format(p.data.date)} · {minutes(p)} {d.blog.minutes}</span>
+          <h2 style="font-size:26px;margin:8px 0">{p.data.title}</h2>
+          <p>{p.data.description}</p>
+          <span class="more">{d.blog.read} →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="tight"><div class="wrap"><CtaBand lang={lang} /></div></section>
+</Base>

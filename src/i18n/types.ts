@@ -119,6 +119,7 @@ export interface Dict {
     countries: Record<string, string>;
     t: Record<string, string>;
   };
+  blog: { nav: string; title: string; description: string; h1: string; lead: string; read: string; minutes: string; updated: string; service: string; related: string; };
   about: {
     title: string;
     description: string;

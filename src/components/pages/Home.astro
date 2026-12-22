@@ -6,13 +6,13 @@ import ClientLogos from '../ClientLogos.astro';
 import Reviews from '../Reviews.astro';
 import { LINKS, type Lang } from '../../config';
 import { DICTS, pathFor, url } from '../../lib/i18n';
-import { businessSchema } from '../../lib/schema';
+import { businessSchema, websiteSchema } from '../../lib/schema';
 interface Props { lang: Lang; alt: Record<Lang, string> }
 const { lang, alt } = Astro.props;
 const d = DICTS[lang];
 const h = d.home;
 ---
-<Base lang={lang} title={h.title} description={h.description} alternates={alt} schema={businessSchema(d)}>
+<Base lang={lang} title={h.title} description={h.description} alternates={alt} schema={[businessSchema(d), websiteSchema(d)]}>
   <section class="hero">
     <div class="wrap hero-grid">
       <div>

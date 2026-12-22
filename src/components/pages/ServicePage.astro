@@ -6,11 +6,13 @@ import { SITE, WHATSAPP, type Lang } from '../../config';
 import type { ServiceId } from '../../i18n/types';
 import { DICTS, pathFor, url, waUrl } from '../../lib/i18n';
 import { serviceSchema } from '../../lib/schema';
+import { getPosts, postSlug } from '../../lib/blog';
 interface Props { lang: Lang; alt: Record<Lang, string>; id: ServiceId }
 const { lang, alt, id } = Astro.props;
 const d = DICTS[lang];
 const s = d.services.find((x) => x.id === id)!;
 const others = d.services.filter((x) => x.id !== id);
+const posts = (await getPosts(lang)).filter((p) => p.data.service === id).slice(0, 3);
 const contactHref = `${url(pathFor(lang, 'contact'))}?s=${s.id}`;
 const schema = [
   serviceSchema(d, s.h1, s.description, `${SITE}${pathFor(lang, 'services', id)}`),
@@ -59,6 +61,12 @@ const schema = [
     </section>
   )}
   {!s.how && s.note && <section class="tight"><div class="wrap narrow"><p class="note" set:html={s.note} /></div></section>}
+  {posts.length > 0 && (
+    <section class="tight"><div class="wrap narrow">
+      <h2 style="font-size:30px">{d.blog.related}</h2>
+      <ul class="dots">{posts.map((p) => <li><a href={url(`/${lang}/blog/${postSlug(p)}/`)}>{p.data.title}</a></li>)}</ul>
+    </div></section>
+  )}
   <section class="tight"><div class="wrap narrow"><AuthorBox lang={lang} /></div></section>
   <section class="tight"><div class="wrap"><CtaBand lang={lang} /></div></section>
   <section class="tight">

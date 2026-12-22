@@ -198,3 +198,4 @@ th { background: var(--chip); }
 .btn:focus-visible, .theme-btn:focus-visible, a:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
 :root[data-theme="dark"] .step::before { background: linear-gradient(90deg, #c79bf0, #f2919f 45%, #e9a04a); -webkit-background-clip: text; background-clip: text; }
 @media (max-width: 640px) { .theme-btn { position: absolute; top: 9px; right: 132px; width: 30px; height: 30px; margin: 0; } }
+@media (max-width: 640px) { .nav > a.n-blog { display: none; } }
