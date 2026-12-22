@@ -16,6 +16,7 @@ export const ca: Dict = {
     fiverrShort: 'a Fiverr (131 ressenyes)',
     navLabel: 'Navegació principal',
     langLabel: 'Idioma',
+    themeLabel: "Canviar entre mode clar i fosc",
     ctaPrimary: "Explica'm el teu cas",
     whatsapp: 'WhatsApp',
     whatsappText: 'Hola Ricard, tinc una consulta sobre màrqueting digital: ',
@@ -288,6 +289,7 @@ export const ca: Dict = {
     tableHead: { name: 'Nom', provider: 'Proveïdor', purpose: 'Finalitat', duration: 'Durada', type: 'Tipus' },
     rows: [
       { name: 'ra_consent (emmagatzematge local)', provider: 'Aquest web', purpose: 'Desar la teva elecció sobre galetes', duration: "Fins que l'esborris", type: 'Necessària' },
+      { name: "ra_theme (emmagatzematge local)", provider: "Aquest web", purpose: "Recordar si has triat el mode clar o fosc", duration: "Fins que l'esborris", type: "Necessària" },
       { name: '_ga, _ga_*', provider: 'Google (Google Analytics 4)', purpose: "Distingir visites i mesurar l'ús del web", duration: '2 anys', type: 'Estadística' },
       { name: '_gcl_au', provider: 'Google (Google Ads)', purpose: 'Mesurar si una visita des d\'un anunci acaba en una consulta', duration: '90 dies', type: 'Màrqueting' },
     ],

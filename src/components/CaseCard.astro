@@ -27,7 +27,7 @@ const short = (t: string) => (t.length <= 170 ? t : t.slice(0, t.lastIndexOf(' '
 
 <style>
   .case { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
-  .case-img { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #eceef3; border-bottom: 1px solid var(--line); }
+  .case-img { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--photo); border-bottom: 1px solid var(--line); }
   .case-img img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform .3s; }
   .case-img:hover img { transform: scale(1.03); }
   .case-body { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
@@ -37,9 +37,11 @@ const short = (t: string) => (t.length <= 170 ? t : t.slice(0, t.lastIndexOf(' '
   .case .case-l { font-size: 12.5px; font-weight: 700; color: var(--ink); text-transform: uppercase; letter-spacing: .06em; margin: 8px 0 3px; }
   .case-ai { background: linear-gradient(135deg, rgba(91,42,134,.07), rgba(233,160,74,.10)); border-radius: 10px; padding: 10px 14px 4px; margin: 6px 0 6px; }
   .case-ai .case-l { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  :global([data-theme="dark"]) .case-ai { background: linear-gradient(135deg, rgba(150,100,210,.16), rgba(233,160,74,.10)); }
+  :global([data-theme="dark"]) .case-ai .case-l { background: linear-gradient(90deg, #c79bf0, #f2919f 45%, #e9a04a); -webkit-background-clip: text; background-clip: text; }
   .case-ai p:not(.case-l) { color: var(--ink-2); }
   .case-tools { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px !important; }
-  .case-tools span { font-size: 13px; background: #f0f1f4; border-radius: 999px; padding: 3px 10px; color: var(--ink-2); }
+  .case-tools span { font-size: 13px; background: var(--chip); border-radius: 999px; padding: 3px 10px; color: var(--ink-2); }
   .case .case-result { color: var(--ink); font-weight: 600; border-left: 3px solid var(--coral); padding-left: 10px; margin-top: auto; }
   @media (min-width: 900px) {
     .case.wide { flex-direction: row; }

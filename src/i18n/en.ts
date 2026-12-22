@@ -16,6 +16,7 @@ export const en: Dict = {
     fiverrShort: 'on Fiverr (131 reviews)',
     navLabel: 'Main navigation',
     langLabel: 'Language',
+    themeLabel: "Switch between light and dark mode",
     ctaPrimary: 'Tell me about your case',
     whatsapp: 'WhatsApp',
     whatsappText: 'Hi Ricard, I have a question about digital marketing: ',
@@ -277,6 +278,7 @@ export const en: Dict = {
     tableHead: { name: 'Name', provider: 'Provider', purpose: 'Purpose', duration: 'Duration', type: 'Type' },
     rows: [
       { name: 'ra_consent (local storage)', provider: 'This website', purpose: 'Store your cookie choice', duration: 'Until you delete it', type: 'Necessary' },
+      { name: "ra_theme (local storage)", provider: "This website", purpose: "Remember whether you chose light or dark mode", duration: "Until you delete it", type: "Necessary" },
       { name: '_ga, _ga_*', provider: 'Google (Google Analytics 4)', purpose: 'Tell visits apart and measure how the site is used', duration: '2 years', type: 'Statistics' },
       { name: '_gcl_au', provider: 'Google (Google Ads)', purpose: 'Measure whether a visit from an ad leads to an enquiry', duration: '90 days', type: 'Marketing' },
     ],

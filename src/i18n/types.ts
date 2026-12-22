@@ -52,6 +52,7 @@ export interface Dict {
     fiverrShort: string;
     navLabel: string;
     langLabel: string;
+    themeLabel: string;
     ctaPrimary: string;
     whatsapp: string;
     whatsappText: string;
