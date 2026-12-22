@@ -173,3 +173,5 @@ th { background: #f0f1f4; }
   section { padding: 40px 0; }
   .cta-band { padding: 26px; }
 }
+.logos-band { padding: 34px 0 40px; border-bottom: 1px solid var(--line); }
+.logos-title { text-align: center; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 18px; }

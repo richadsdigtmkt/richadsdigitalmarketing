@@ -1,0 +1,17 @@
+---
+import { CLIENT_LOGOS } from '../config';
+import { url } from '../lib/i18n';
+---
+<ul class="logos" role="list">
+  {CLIENT_LOGOS.map((c) => (
+    <li class={c.w < 130 ? 'sq' : undefined}><img src={url(`/img/clients/${c.file}.png`)} alt={c.name} title={c.name} width={Math.round(c.w * 0.36)} height="35" loading="lazy" decoding="async" /></li>
+  ))}
+</ul>
+<style>
+  .logos { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 26px 44px; }
+  .logos li { display: flex; align-items: center; }
+  .logos img { height: 35px; width: auto; max-width: 150px; object-fit: contain; filter: grayscale(1); opacity: .38; transition: opacity .25s; }
+  .logos img:hover { opacity: .7; }
+  .logos .sq img { height: 46px; }
+  @media (max-width: 640px) { .logos { gap: 20px 28px; } .logos img { height: 28px; max-width: 120px; } .logos .sq img { height: 38px; } }
+</style>

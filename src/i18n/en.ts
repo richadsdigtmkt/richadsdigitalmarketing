@@ -86,6 +86,21 @@ export const en: Dict = {
     ctaTitle: 'Shall we talk about your business?',
     ctaText: 'Tell me what you do in marketing today and what you would like to achieve. I usually reply within one working day.',
   },
+  reviews: {
+    title: "What my clients say",
+    lead: "Real reviews from Fiverr, where I have 4.9 out of 5 from 131 reviews. They are shown in the language they were written in, with a translation where needed.",
+    link: "See all reviews on Fiverr",
+    translation: "Translation",
+    excerpt: "Excerpt",
+    months: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    countries: {"CH": "Switzerland", "DE": "Germany", "CA": "Canada", "ES": "Spain"},
+    t: {
+      mybabywish: "Working together was professional and pleasant throughout. Ricard works in a structured way, explains his optimisations clearly and takes the constraints of our field into account. I especially appreciate that he checks with us on strategic questions instead of acting on his own. Replies come quickly and the data analysis is solid. Clear recommendation, and happy to work together again.",
+      ftw_gaming: "I've been working with Ricard for almost a year now and it's really great. Quick contact and always proactive. He also thinks about optimisations. On top of that, he set up the tracking completely, which many agencies had turned down. So I can only recommend him. Especially if you're just starting out, the value for money is unbeatable.",
+      vdcloud: "Ricard was very attentive and did an excellent job. He explained the process clearly at all times and acted very professionally.",
+      uivana: "His work was very fast and professional. He quickly analysed the campaigns' needs and put together a very sound strategic plan.",
+    },
+  },
   about: {
     title: 'About | Ricard Rodríguez, RichAds Digital Marketing',
     description: 'Ricard Rodríguez Parra, performance marketing specialist since 2018. Paid ads, SEO and GEO, tracking, CRO and AI for SMEs.',

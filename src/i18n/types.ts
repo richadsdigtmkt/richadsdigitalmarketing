@@ -108,6 +108,16 @@ export interface Dict {
     ctaTitle: string;
     ctaText: string;
   };
+  reviews: {
+    title: string;
+    lead: string;
+    link: string;
+    translation: string;
+    excerpt: string;
+    months: string[];
+    countries: Record<string, string>;
+    t: Record<string, string>;
+  };
   about: {
     title: string;
     description: string;

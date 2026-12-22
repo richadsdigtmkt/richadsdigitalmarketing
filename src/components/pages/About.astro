@@ -1,7 +1,9 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../CtaBand.astro';
-import { CLIENTS, LINKS, type Lang } from '../../config';
+import ClientLogos from '../ClientLogos.astro';
+import Reviews from '../Reviews.astro';
+import { LINKS, type Lang } from '../../config';
 import { DICTS, url } from '../../lib/i18n';
 import { personSchema } from '../../lib/schema';
 interface Props { lang: Lang; alt: Record<Lang, string> }
@@ -41,7 +43,14 @@ const a = d.about;
     <div class="wrap">
       <h2 style="font-size:30px">{a.clientsTitle}</h2>
       <p class="muted">{a.clientsLead}</p>
-      <ul class="clients">{CLIENTS.map((c) => <li>{c}</li>)}</ul>
+      <ClientLogos />
+    </div>
+  </section>
+  <section class="tight">
+    <div class="wrap">
+      <h2 style="font-size:30px">{d.reviews.title}</h2>
+      <p class="muted">{d.reviews.lead}</p>
+      <Reviews lang={lang} />
     </div>
   </section>
   <section class="tight"><div class="wrap"><CtaBand lang={lang} /></div></section>

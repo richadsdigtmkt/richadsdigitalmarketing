@@ -87,6 +87,21 @@ export const de: Dict = {
     ctaTitle: 'Sprechen wir über Ihr Unternehmen?',
     ctaText: 'Schreiben Sie mir, was Sie aktuell im Marketing machen und was Sie erreichen möchten. In der Regel antworte ich innerhalb eines Werktags.',
   },
+  reviews: {
+    title: "Was meine Kunden sagen",
+    lead: "Echte Bewertungen von Fiverr, wo ich bei 131 Bewertungen 4,9 von 5 habe. Sie stehen in der Originalsprache und, wenn es nicht Ihre ist, mit Übersetzung.",
+    link: "Alle Bewertungen auf Fiverr ansehen",
+    translation: "Übersetzung",
+    excerpt: "Auszug",
+    months: ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sep.", "Okt.", "Nov.", "Dez."],
+    countries: {"CH": "Schweiz", "DE": "Deutschland", "CA": "Kanada", "ES": "Spanien"},
+    t: {
+      orellwitzig: "Ich arbeite schon eine Weile mit Ricard und könnte ehrlich gesagt nicht zufriedener sein. Unsere Google-Ads-Kampagnen laufen reibungslos, die Ergebnisse sind konstant gut und ich muss mir um nichts Sorgen machen. Macht großartige Arbeit, kommuniziert gut und erledigt die Dinge einfach.",
+      pauledenton: "Die Zusammenarbeit mit Ricard war hervorragend. Er hat für unser Unternehmen erfolgreich Google-Ads-Kampagnen in drei europäischen Ländern aufgesetzt und betreut, was für unsere Expansion in Europa entscheidend war. Von Anfang an zeigte er fundiertes technisches Know-how, hervorragende Kommunikation und ein klares Verständnis für internationales Online-Marketing.",
+      vdcloud: "Ricard war sehr aufmerksam und hat seine Arbeit hervorragend gemacht. Er hat den Ablauf jederzeit klar erklärt und sehr professionell gehandelt.",
+      uivana: "Seine Arbeit war sehr schnell und professionell. Er hat die Anforderungen der Kampagnen schnell analysiert und einen sehr treffenden strategischen Plan erstellt.",
+    },
+  },
   about: {
     title: 'Über mich | Ricard Rodríguez, RichAds Digital Marketing',
     description: 'Ricard Rodríguez Parra, Spezialist für Performance-Marketing seit 2018. Werbung, SEO und GEO, Tracking, CRO und KI für KMU in der DACH-Region.',

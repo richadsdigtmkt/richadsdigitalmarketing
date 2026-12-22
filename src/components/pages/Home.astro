@@ -2,7 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../CtaBand.astro';
 import CaseCard from '../CaseCard.astro';
-import { CLIENTS, LINKS, type Lang } from '../../config';
+import ClientLogos from '../ClientLogos.astro';
+import Reviews from '../Reviews.astro';
+import { LINKS, type Lang } from '../../config';
 import { DICTS, pathFor, url } from '../../lib/i18n';
 import { businessSchema } from '../../lib/schema';
 interface Props { lang: Lang; alt: Record<Lang, string> }
@@ -33,6 +35,13 @@ const h = d.home;
       <div class="facts" style="margin-top:36px">
         {h.facts.map((f) => <div class="fact"><b>{f.value}</b><span>{f.label}</span></div>)}
       </div>
+    </div>
+  </section>
+
+  <section class="logos-band" aria-label={h.clientsTitle}>
+    <div class="wrap">
+      <p class="logos-title">{h.clientsTitle}</p>
+      <ClientLogos />
     </div>
   </section>
 
@@ -75,6 +84,14 @@ const h = d.home;
 
   <section>
     <div class="wrap">
+      <h2>{d.reviews.title}</h2>
+      <p class="lead">{d.reviews.lead}</p>
+      <Reviews lang={lang} />
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
       <h2>{h.howTitle}</h2>
       <p class="lead">{h.howLead}</p>
       <div class="steps">
@@ -84,13 +101,6 @@ const h = d.home;
     </div>
   </section>
 
-  <section class="alt">
-    <div class="wrap">
-      <h2>{h.clientsTitle}</h2>
-      <p class="lead">{h.clientsLead}</p>
-      <ul class="clients">{CLIENTS.map((c) => <li>{c}</li>)}</ul>
-    </div>
-  </section>
 
   <section>
     <div class="wrap about-row">
