@@ -1,12 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { CONTACT_EMAIL, LEAD_API, PHONE, WHATSAPP, type Lang } from '../../config';
-import { DICTS, fill, pathFor, url, waUrl } from '../../lib/i18n';
+import ContactForm from '../ContactForm.astro';
+import { CONTACT_EMAIL, PHONE, WHATSAPP, type Lang } from '../../config';
+import { DICTS, url, waUrl } from '../../lib/i18n';
 interface Props { lang: Lang; alt: Record<Lang, string> }
 const { lang, alt } = Astro.props;
 const d = DICTS[lang];
 const c = d.contact;
-const privacy = fill(c.privacy, { privacy: `<a href="${url(pathFor(lang, 'privacy'))}">${d.cookie.privacyLink}</a>` });
 ---
 <Base lang={lang} title={c.title} description={c.description} alternates={alt} active="contact">
   <section class="page-head">
@@ -24,31 +24,7 @@ const privacy = fill(c.privacy, { privacy: `<a href="${url(pathFor(lang, 'privac
   </section>
   <section class="tight" style="padding-top:0">
     <div class="wrap narrow">
-      <div class="card">
-        <form id="contactForm" novalidate style="display:grid;gap:12px">
-          <div class="row">
-            <input type="text" name="name" placeholder={c.name} aria-label={c.name} autocomplete="name" />
-            <input type="email" name="email" placeholder={c.email} aria-label={c.email} autocomplete="email" required />
-          </div>
-          <div class="row">
-            <input type="text" name="company" placeholder={c.company} aria-label={c.company} autocomplete="organization" />
-            <input type="text" name="url" placeholder={c.website} aria-label={c.website} autocomplete="url" />
-          </div>
-          <div class="row">
-            <input type="tel" name="phone" placeholder={c.phone} aria-label={c.phone} autocomplete="tel" />
-            <select name="service" aria-label={c.service}>
-              <option value="">{c.service}: {c.serviceAny}</option>
-              {d.services.map((s) => <option value={s.id}>{s.name}</option>)}
-            </select>
-          </div>
-          <textarea name="message" placeholder={c.message} aria-label={c.message}></textarea>
-          <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          <label class="chk"><input type="checkbox" name="privacy" required /> <span set:html={privacy} /></label>
-          <div><button type="submit" class="btn" id="contactBtn">{c.submit}</button></div>
-          <div class="error" id="contactError" role="alert"></div>
-        </form>
-        <div class="thanks" id="contactThanks" role="status">{c.thanks}</div>
-      </div>
+      <ContactForm lang={lang} place="contact" />
       <div style="margin-top:22px">
         <p class="muted" style="margin:0 0 10px">{c.orDirect}</p>
         <div class="actions">
@@ -59,47 +35,9 @@ const privacy = fill(c.privacy, { privacy: `<a href="${url(pathFor(lang, 'privac
     </div>
   </section>
 
-  <script is:inline define:vars={{ api: LEAD_API, email: CONTACT_EMAIL, lang, msgs: { errEmail: c.errEmail, errPrivacy: c.errPrivacy, errSend: c.errSend }, names: Object.fromEntries(d.services.map((s) => [s.id, s.name])) }}>
-    (function () {
-      var f = document.getElementById('contactForm');
-      var err = document.getElementById('contactError');
-      var pre = new URLSearchParams(location.search).get('s');
-      if (pre && names[pre]) f.service.value = pre;
-      api = (api || '').replace(/\/$/, '');
-      // Token firmado del servidor al cargar la página: filtra envíos automáticos.
-      var formToken = null;
-      var getToken = function () {
-        return fetch(api + '/api/form-token').then(function (r) { return r.json(); }).then(function (j) { formToken = j.token; return j.token; });
-      };
-      if (api) getToken().catch(function () {});
-      var fail = function () { err.textContent = msgs.errSend.replace('{email}', email); };
-      f.addEventListener('submit', function (e) {
-        e.preventDefault();
-        err.textContent = '';
-        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value)) { err.textContent = msgs.errEmail; return; }
-        if (!f.privacy.checked) { err.textContent = msgs.errPrivacy; return; }
-        var svc = f.service.value ? names[f.service.value] : '';
-        var message = '[richadsdigitalmarketing.com/' + lang + (svc ? ' | ' + svc : '') + ']\n\n' + f.message.value;
-        var d = { source: 'kontakt', name: f.name.value, email: f.email.value, company: f.company.value, url: f.url.value, phone: f.phone.value, message: message, website: f.website.value, privacy: true };
-        var done = function () {
-          f.style.display = 'none';
-          document.getElementById('contactThanks').style.display = 'block';
-          (window.dataLayer = window.dataLayer || []).push({ event: 'generate_lead', form_name: 'contacto', service: f.service.value || 'none', page_language: lang });
-        };
-        if (!api) { fail(); return; }
-        var btn = document.getElementById('contactBtn'); btn.disabled = true;
-        var ready = formToken ? Promise.resolve(formToken) : getToken().then(function (t) { return new Promise(function (ok) { setTimeout(function () { ok(t); }, 2500); }); });
-        ready.then(function (t) { d.token = t; return fetch(api + '/api/lead', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) }); })
-          .then(function (r) { if (!r.ok) throw new Error('http'); done(); })
-          .catch(fail)
-          .then(function () { btn.disabled = false; });
-      });
-    })();
-  </script>
 </Base>
 
 <style>
   .me { display: flex; gap: 14px; align-items: center; margin: 4px 0 18px; }
   .me img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; background: var(--photo); }
-  select { appearance: auto; }
 </style>

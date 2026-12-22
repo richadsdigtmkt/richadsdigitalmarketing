@@ -2,9 +2,9 @@
 key: empezar-ia-marketing
 title: "Cómo empezar a usar la IA en el marketing de tu PYME"
 description: "Por qué los textos de ChatGPT salen genéricos, qué información necesita la IA de tu negocio y por qué tareas empezar si llevas el marketing tú mismo."
-date: 2026-12-29
+date: 2026-12-22
 service: ai
-draft: true
+draft: false
 ---
 
 Pruebas ChatGPT para escribir una publicación o un anuncio, el resultado suena a cualquier empresa y lo dejas. Pasa porque la herramienta no sabe nada de tu negocio, y con esa base cualquier texto sale genérico.

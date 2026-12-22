@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
-import CtaBand from '../../../components/CtaBand.astro';
+import LeadSection from '../../../components/LeadSection.astro';
 import AuthorBox from '../../../components/AuthorBox.astro';
 import { LANGS, type Lang } from '../../../config';
 import { DICTS, pathFor, url } from '../../../lib/i18n';
@@ -51,7 +51,7 @@ const fmt = new Intl.DateTimeFormat(d.lang, { dateStyle: 'long', timeZone: 'Euro
   </div></section>
   <section class="tight"><div class="wrap narrow"><AuthorBox lang={lang} /></div></section>
   {related.length > 0 && <section class="tight"><div class="wrap narrow"><h2 style="font-size:30px">{d.blog.related}</h2><ul class="dots">{related.map((p) => <li><a href={url(`/${lang}/blog/${postSlug(p)}/`)}>{p.data.title}</a></li>)}</ul></div></section>}
-  <section class="tight"><div class="wrap"><CtaBand lang={lang} /></div></section>
+  <section class="tight"><div class="wrap"><LeadSection lang={lang} place="blog" service={service.id} /></div></section>
 </Base>
 <style>
   .post-h1 { font-size: clamp(34px, 5vw, 50px); }

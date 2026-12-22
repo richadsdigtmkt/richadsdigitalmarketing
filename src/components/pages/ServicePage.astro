@@ -1,6 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import CtaBand from '../CtaBand.astro';
+import LeadSection from '../LeadSection.astro';
 import AuthorBox from '../AuthorBox.astro';
 import { SITE, WHATSAPP, type Lang } from '../../config';
 import type { ServiceId } from '../../i18n/types';
@@ -68,7 +68,7 @@ const schema = [
     </div></section>
   )}
   <section class="tight"><div class="wrap narrow"><AuthorBox lang={lang} /></div></section>
-  <section class="tight"><div class="wrap"><CtaBand lang={lang} /></div></section>
+  <section class="tight"><div class="wrap"><LeadSection lang={lang} place="service" service={s.id} /></div></section>
   <section class="tight">
     <div class="wrap">
       <h2 style="font-size:30px">{d.ui.otherServices}</h2>

@@ -1,0 +1,23 @@
+---
+// Bloque final con texto, WhatsApp y el formulario de contacto.
+import ContactForm from './ContactForm.astro';
+import { PHONE, WHATSAPP, type Lang } from '../config';
+import { DICTS, waUrl } from '../lib/i18n';
+interface Props { lang: Lang; place: 'home' | 'service' | 'blog'; service?: string }
+const { lang, place, service } = Astro.props;
+const d = DICTS[lang];
+---
+<div class="lead-sec" id="form">
+  <div>
+    <h2>{d.home.ctaTitle}</h2>
+    <p class="lead">{d.home.ctaText}</p>
+    <p class="muted" style="margin:0 0 10px">{d.contact.orDirect}</p>
+    <a class="btn wa" href={waUrl(d, WHATSAPP)} target="_blank" rel="noopener" data-wa>WhatsApp: {PHONE}</a>
+  </div>
+  <ContactForm lang={lang} place={place} service={service} />
+</div>
+<style>
+  .lead-sec { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 36px; align-items: start; scroll-margin-top: 90px; }
+  .lead-sec h2 { margin-top: 0; }
+  @media (max-width: 860px) { .lead-sec { grid-template-columns: minmax(0, 1fr); gap: 22px; } }
+</style>
