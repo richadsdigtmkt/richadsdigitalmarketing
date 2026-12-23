@@ -27,6 +27,10 @@ export const CONSENT_KEY = 'ra_consent';
 // en la hoja "Tracking-Check Leads" y avisa al Gmail. El dominio tiene que estar en ALLOWED_ORIGINS.
 export const LEAD_API = 'https://tracking-check-1065360973123.europe-west1.run.app';
 
+// Herramienta de competencia en Google Ads (servicio competencia-check en Cloud Run, repo tracking-check, carpeta competencia/).
+// Vacío = la página se ve pero el análisis no se lanza.
+export const COMPETENCIA_API = '';
+
 export const LANGS = ['es', 'ca', 'de', 'en'] as const;
 export type Lang = (typeof LANGS)[number];
 export const DEFAULT_LANG: Lang = 'es';

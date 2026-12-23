@@ -1,0 +1,184 @@
+---
+// Herramienta gratuita de competencia en Google Ads (lead magnet). Solo castellano y alemán.
+// Llama al servicio competencia-check de Cloud Run (COMPETENCIA_API en config.ts).
+import { COMPETENCIA_API, CONTACT_EMAIL } from '../config';
+import { DICTS, pathFor, url } from '../lib/i18n';
+interface Props { lang: 'es' | 'de' }
+const { lang } = Astro.props;
+const d = DICTS[lang];
+
+const T = {
+  es: {
+    domain: 'Tu web', domainPh: 'tuempresa.com', country: 'Mercado',
+    countries: { ES: 'España', DE: 'Alemania', AT: 'Austria', CH: 'Suiza' },
+    comp: 'Competidores que quieres vigilar (opcional)', compPh: 'competidor.com',
+    name: 'Nombre', email: 'Email (aquí te llega el informe)',
+    privacy: 'Acepto la {link} y que me envíes el informe por email.', privacyLink: 'política de privacidad',
+    submit: 'Analizar mi competencia',
+    working: 'Analizando unas 60 búsquedas en Google. Tarda alrededor de un minuto, no cierres la página.',
+    errDomain: 'Escribe una web válida, por ejemplo tuempresa.com.', errEmail: 'Escribe un email válido.', errPrivacy: 'Tienes que aceptar la política de privacidad.',
+    errSend: 'No se ha podido hacer el análisis. Escríbeme a {email} y te lo preparo yo.',
+    preview: 'Adelanto de tu informe',
+    market: 'Unas {v} búsquedas al mes en las {k} búsquedas principales de tu web.',
+    cpc: 'El clic cuesta de media unos {c}.',
+    adv: '{n} anunciantes detectados en tus búsquedas.', advNone: 'No hemos detectado anuncios en tus búsquedas.',
+    top: 'Los que más aparecen:',
+    ownYes: 'Tú apareces anunciado en el {p} de las búsquedas analizadas.', ownNo: 'No te hemos visto anunciado en ninguna de las búsquedas analizadas.',
+    watchedYes: 'detectado anunciándose', watchedNo: 'no detectado en la muestra',
+    sent: 'El informe completo, con las búsquedas en las que aparece cada anunciante, va de camino a {email}. Si no lo ves en unos minutos, mira en spam.',
+    noData: 'Tu web todavía no tiene datos suficientes en Google Ads para el análisis automático. Te escribo yo a {email} con un análisis hecho a mano.',
+    cta: '¿Quieres saber qué haría yo con esto en tu caso?', ctaBtn: 'Hablemos',
+    howTitle: 'Cómo funciona',
+    how: [
+      'Saco de los datos de Google Ads las búsquedas más importantes relacionadas con tu web, con su volumen y lo que cuesta el clic.',
+      'Busco cada una en Google, en escritorio y en móvil, y apunto quién aparece en los anuncios.',
+      'Te enseño un adelanto aquí y te envío el informe completo por email.',
+    ],
+    note: 'Es una muestra tomada hoy: un competidor con poco presupuesto o que se anuncia en otras búsquedas puede no aparecer. Los volúmenes y costes son aproximados.',
+  },
+  de: {
+    domain: 'Ihre Website', domainPh: 'ihrefirma.de', country: 'Markt',
+    countries: { DE: 'Deutschland', AT: 'Österreich', CH: 'Schweiz', ES: 'Spanien' },
+    comp: 'Wettbewerber, die Sie beobachten möchten (optional)', compPh: 'wettbewerber.de',
+    name: 'Name', email: 'E-Mail (dorthin kommt der Bericht)',
+    privacy: 'Ich akzeptiere die {link} und möchte den Bericht per E-Mail erhalten.', privacyLink: 'Datenschutzerklärung',
+    submit: 'Wettbewerb analysieren',
+    working: 'Wir werten rund 60 Google-Suchen aus. Das dauert etwa eine Minute, bitte schließen Sie die Seite nicht.',
+    errDomain: 'Bitte geben Sie eine gültige Website ein, zum Beispiel ihrefirma.de.', errEmail: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.', errPrivacy: 'Bitte bestätigen Sie die Datenschutzerklärung.',
+    errSend: 'Die Analyse hat nicht geklappt. Schreiben Sie mir an {email}, dann erstelle ich sie für Sie.',
+    preview: 'Vorschau Ihres Berichts',
+    market: 'Rund {v} Suchen pro Monat bei den {k} wichtigsten Suchanfragen rund um Ihre Website.',
+    cpc: 'Ein Klick kostet im Schnitt etwa {c}.',
+    adv: '{n} Werbetreibende bei Ihren Suchbegriffen gefunden.', advNone: 'Bei Ihren Suchbegriffen haben wir keine Anzeigen gefunden.',
+    top: 'Am häufigsten zu sehen:',
+    ownYes: 'Ihre Anzeigen erscheinen bei {p} der untersuchten Suchen.', ownNo: 'Bei keiner der untersuchten Suchen haben wir Anzeigen von Ihnen gesehen.',
+    watchedYes: 'mit Anzeigen gesehen', watchedNo: 'in der Stichprobe nicht gesehen',
+    sent: 'Der vollständige Bericht mit den Suchbegriffen, bei denen jeder Werbetreibende erscheint, ist unterwegs an {email}. Falls er nicht in ein paar Minuten ankommt, sehen Sie bitte im Spam-Ordner nach.',
+    noData: 'Für Ihre Website gibt es noch nicht genug Google-Ads-Daten für die automatische Analyse. Ich schreibe Ihnen an {email} mit einer manuellen Auswertung.',
+    cta: 'Möchten Sie wissen, was ich in Ihrem Fall daraus machen würde?', ctaBtn: 'Gespräch vereinbaren',
+    howTitle: 'So funktioniert es',
+    how: [
+      'Aus Google-Ads-Daten ermittle ich die wichtigsten Suchanfragen rund um Ihre Website, mit Suchvolumen und Klickpreis.',
+      'Jede davon suche ich bei Google auf Desktop und Mobil und notiere, wer in den Anzeigen erscheint.',
+      'Sie sehen hier eine Vorschau und erhalten den vollständigen Bericht per E-Mail.',
+    ],
+    note: 'Es ist eine Stichprobe von heute: Ein Wettbewerber mit kleinem Budget oder anderen Suchbegriffen taucht womöglich nicht auf. Suchvolumen und Kosten sind Näherungswerte.',
+  },
+}[lang];
+
+const privacyHtml = T.privacy.replace('{link}', `<a href="${url(pathFor(lang, 'privacy'))}">${T.privacyLink}</a>`);
+const contactHref = url(pathFor(lang, 'contact'));
+---
+<div class="card">
+  <form id="ccForm" novalidate>
+    <div class="row">
+      <label class="fld"><span>{T.domain}</span><input type="text" name="domain" placeholder={T.domainPh} autocomplete="url" required /></label>
+      <label class="fld"><span>{T.country}</span>
+        <select name="country">
+          {Object.entries(T.countries).map(([k, v]) => <option value={k}>{v}</option>)}
+        </select>
+      </label>
+    </div>
+    <fieldset class="fld">
+      <legend>{T.comp}</legend>
+      <div class="comps">
+        <input type="text" name="c1" placeholder={T.compPh} aria-label={T.comp} />
+        <input type="text" name="c2" placeholder={T.compPh} aria-label={T.comp} />
+        <input type="text" name="c3" placeholder={T.compPh} aria-label={T.comp} />
+      </div>
+    </fieldset>
+    <div class="row">
+      <input type="text" name="name" placeholder={T.name} aria-label={T.name} autocomplete="name" />
+      <input type="email" name="email" placeholder={T.email} aria-label={T.email} autocomplete="email" required />
+    </div>
+    <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <label class="chk"><input type="checkbox" name="privacy" required /> <span set:html={privacyHtml} /></label>
+    <div><button type="submit" class="btn accent" id="ccBtn">{T.submit}</button></div>
+    <p class="small muted" id="ccWorking" hidden>{T.working}</p>
+    <div class="error" id="ccError" role="alert"></div>
+  </form>
+  <div id="ccResult" hidden role="status">
+    <h2 class="h3">{T.preview}</h2>
+    <ul id="ccList"></ul>
+    <p class="small" id="ccSent"></p>
+    <p style="margin-top:18px"><strong>{T.cta}</strong></p>
+    <a class="btn" href={contactHref}>{T.ctaBtn}</a>
+  </div>
+</div>
+
+<section class="how">
+  <h2 class="h3">{T.howTitle}</h2>
+  <ol>{T.how.map((s) => <li>{s}</li>)}</ol>
+  <p class="note small">{T.note}</p>
+</section>
+
+<script is:inline define:vars={{ api: COMPETENCIA_API, lang, T, contactEmail: CONTACT_EMAIL }}>
+  (function () {
+    var f = document.getElementById('ccForm');
+    var err = document.getElementById('ccError');
+    var base = (api || '').replace(/\/$/, '');
+    var loc = lang === 'de' ? 'de-DE' : 'es-ES';
+    var token = null, tokenAt = 0;
+    var getToken = function () {
+      return fetch(base + '/api/form-token').then(function (r) { return r.json(); }).then(function (j) { token = j.token; tokenAt = Date.now(); return j.token; });
+    };
+    if (base) getToken().catch(function () {});
+    var fmt = function (s, v) { return s.replace(/\{(\w+)\}/g, function (m, k) { return k in v ? v[k] : m; }); };
+    var num = function (n) { return new Intl.NumberFormat(loc).format(Math.round(n)); };
+    var pct = function (x) { return new Intl.NumberFormat(loc, { style: 'percent', maximumFractionDigits: 0 }).format(x); };
+    var eur = function (x) { return new Intl.NumberFormat(loc, { style: 'currency', currency: 'EUR' }).format(x); };
+    var li = function (text, strong) { var e = document.createElement('li'); if (strong) { var b = document.createElement('strong'); b.textContent = strong + ' '; e.appendChild(b); } e.appendChild(document.createTextNode(text)); return e; };
+    var fail = function (msg) { err.textContent = msg || fmt(T.errSend, { email: contactEmail }); };
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      err.textContent = '';
+      var domain = f.domain.value.trim();
+      if (!/^(https?:\/\/)?([a-z0-9-]+\.)+[a-z]{2,}(\/.*)?$/i.test(domain)) { fail(T.errDomain); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email.value)) { fail(T.errEmail); return; }
+      if (!f.privacy.checked) { fail(T.errPrivacy); return; }
+      if (!base) { fail(); return; }
+      var body = { lang: lang, domain: domain, country: f.country.value, competitors: [f.c1.value, f.c2.value, f.c3.value].filter(Boolean), name: f.name.value, email: f.email.value, website: f.website.value, privacy: true };
+      var btn = document.getElementById('ccBtn'); btn.disabled = true;
+      document.getElementById('ccWorking').hidden = false;
+      var ready = token ? Promise.resolve(token) : getToken();
+      ready
+        .then(function (t) { var waitMs = Math.max(0, 3200 - (Date.now() - tokenAt)); return new Promise(function (ok) { setTimeout(function () { ok(t); }, waitMs); }); })
+        .then(function (t) { body.token = t; return fetch(base + '/api/report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || 'http'); return j; }); })
+        .then(function (j) {
+          var list = document.getElementById('ccList');
+          var s = j.summary;
+          if (j.noData || !s) {
+            document.getElementById('ccSent').textContent = fmt(T.noData, { email: body.email });
+          } else {
+            list.appendChild(li(fmt(T.market, { v: num(s.market.volume), k: s.market.keywordCount })));
+            if (s.market.cpcEur != null) list.appendChild(li(fmt(T.cpc, { c: eur(s.market.cpcEur) })));
+            list.appendChild(li(s.advertisersCount ? fmt(T.adv, { n: s.advertisersCount }) : T.advNone));
+            if (s.topAdvertisers.length) list.appendChild(li(s.topAdvertisers.map(function (a) { return a.domain + ' (' + pct(a.share) + ')'; }).join(', '), T.top));
+            list.appendChild(li(s.own.detected ? fmt(T.ownYes, { p: pct(s.own.share) }) : T.ownNo));
+            s.watched.forEach(function (w) { list.appendChild(li(w.detected ? T.watchedYes : T.watchedNo, w.domain + ':')); });
+            document.getElementById('ccSent').textContent = fmt(T.sent, { email: body.email });
+          }
+          f.style.display = 'none';
+          document.getElementById('ccResult').hidden = false;
+          (window.dataLayer = window.dataLayer || []).push({ event: 'generate_lead', form_name: 'competencia', form_place: 'tool', page_language: lang });
+        })
+        .catch(function (e2) { fail(e2 && e2.message && e2.message !== 'http' && e2.message !== 'Failed to fetch' ? e2.message : null); })
+        .then(function () { btn.disabled = false; document.getElementById('ccWorking').hidden = true; });
+    });
+  })();
+</script>
+
+<style>
+  form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  form > *, .row > * { min-width: 0; max-width: 100%; }
+  .fld { display: grid; gap: 6px; border: 0; padding: 0; margin: 0; }
+  .fld > span, .fld legend { font-size: 14.5px; font-weight: 600; padding: 0; }
+  .comps { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+  select { appearance: auto; }
+  #ccList { padding-left: 20px; margin: 8px 0 14px; }
+  #ccList li { margin: 6px 0; }
+  .how { margin-top: 36px; }
+  .how ol { padding-left: 20px; }
+  .how li { margin: 6px 0; }
+</style>

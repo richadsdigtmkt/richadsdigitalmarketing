@@ -1,0 +1,37 @@
+---
+// Página de la herramienta de competencia en Google Ads (solo es y de).
+import Base from '../../layouts/Base.astro';
+import CompetitorTool from '../CompetitorTool.astro';
+import type { Lang } from '../../config';
+interface Props { lang: 'es' | 'de' }
+const { lang } = Astro.props;
+export const TOOL_PATHS = { es: '/es/herramientas/competencia-google-ads/', de: '/de/tools/google-ads-wettbewerb/' };
+const alt: Record<Lang, string> = { es: TOOL_PATHS.es, de: TOOL_PATHS.de, ca: '/ca/', en: '/en/' };
+const T = {
+  es: {
+    title: 'Análisis gratis de tu competencia en Google Ads | RichAds',
+    description: 'Escribe tu web y descubre quién se anuncia en tus búsquedas de Google, cuánto se busca en tu sector y cuánto cuesta el clic. Gratis y por email.',
+    h1: '¿Quién se anuncia en Google cuando buscan lo que vendes?',
+    lead: 'Escribe tu web y analizo las búsquedas de tu sector: cuánto se buscan, qué cuesta el clic y qué competidores aparecen en los anuncios. Ves un adelanto aquí y el informe completo te llega por email.',
+  },
+  de: {
+    title: 'Kostenlose Google-Ads-Wettbewerbsanalyse | RichAds',
+    description: 'Geben Sie Ihre Website ein und sehen Sie, wer bei Ihren Suchbegriffen auf Google wirbt, wie oft gesucht wird und was ein Klick kostet. Kostenlos per E-Mail.',
+    h1: 'Wer wirbt bei Google, wenn nach Ihrem Angebot gesucht wird?',
+    lead: 'Geben Sie Ihre Website ein, und ich werte die Suchanfragen Ihrer Branche aus: wie oft gesucht wird, was ein Klick kostet und welche Wettbewerber in den Anzeigen erscheinen. Hier sehen Sie eine Vorschau, den vollständigen Bericht bekommen Sie per E-Mail.',
+  },
+}[lang];
+---
+<Base lang={lang} title={T.title} description={T.description} alternates={alt} available={['es', 'de']}>
+  <section class="page-head">
+    <div class="wrap narrow">
+      <h1>{T.h1}</h1>
+      <p class="lead">{T.lead}</p>
+    </div>
+  </section>
+  <section class="tight" style="padding-top:0">
+    <div class="wrap narrow">
+      <CompetitorTool lang={lang} />
+    </div>
+  </section>
+</Base>
