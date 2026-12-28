@@ -1,0 +1,21 @@
+---
+// Dirección de la web antigua que lleva a su página equivalente.
+// Sin noindex: Google trata la redirección inmediata (0 segundos) como permanente.
+import { SITE } from '../config';
+interface Props { to: string; lang: string; label: string }
+const { to, lang, label } = Astro.props;
+const href = import.meta.env.BASE_URL.replace(/\/$/, '') + to;
+---
+<!DOCTYPE html>
+<html lang={lang}>
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="refresh" content={`0; url=${href}`} />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{label} | RichAds</title>
+  <link rel="canonical" href={`${SITE}${to}`} />
+</head>
+<body>
+  <p><a href={href}>{label}</a></p>
+</body>
+</html>
