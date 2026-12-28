@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import LeadSection from '../LeadSection.astro';
 import AuthorBox from '../AuthorBox.astro';
-import { SITE, WHATSAPP, type Lang } from '../../config';
+import { LINKS, SITE, WHATSAPP, type Lang } from '../../config';
 import type { ServiceId } from '../../i18n/types';
 import { DICTS, pathFor, url, waUrl } from '../../lib/i18n';
 import { serviceSchema } from '../../lib/schema';
@@ -14,6 +14,9 @@ const s = d.services.find((x) => x.id === id)!;
 const others = d.services.filter((x) => x.id !== id);
 const posts = (await getPosts(lang)).filter((p) => p.data.service === id).slice(0, 3);
 const contactHref = `${url(pathFor(lang, 'contact'))}?s=${s.id}`;
+// En la página de tracking, el check gratuito va arriba, junto a los botones.
+const check = id === 'tracking' ? { es: 'Check gratuito (en alemán)', ca: 'Check gratuït (en alemany)', de: 'Kostenloser Tracking-Check', en: 'Free check (in German)' }[lang] : null;
+const note = check ? undefined : s.note;
 const schema = [
   serviceSchema(d, s.h1, s.description, `${SITE}${pathFor(lang, 'services', id)}`),
   {
@@ -36,7 +39,9 @@ const schema = [
       <div class="actions">
         <a class="btn" href={contactHref}>{s.cta}</a>
         <a class="btn wa" href={waUrl(d, WHATSAPP)} target="_blank" rel="noopener" data-wa>{d.ui.whatsapp}</a>
+        {check && <a class="btn ghost" href={LINKS.trackingCheck} target="_blank" rel="noopener">{check}</a>}
       </div>
+      {check && s.note && <p class="note" style="margin-top:22px" set:html={s.note} />}
     </div>
   </section>
   <section class="tight">
@@ -56,11 +61,11 @@ const schema = [
       <div class="wrap narrow">
         <h2 style="font-size:30px">{s.howTitle}</h2>
         <ol class="how">{s.how.map((x) => <li>{x}</li>)}</ol>
-        {s.note && <p class="note" set:html={s.note} />}
+        {note && <p class="note" set:html={s.note} />}
       </div>
     </section>
   )}
-  {!s.how && s.note && <section class="tight"><div class="wrap narrow"><p class="note" set:html={s.note} /></div></section>}
+  {!s.how && note && <section class="tight"><div class="wrap narrow"><p class="note" set:html={s.note} /></div></section>}
   {posts.length > 0 && (
     <section class="tight"><div class="wrap narrow">
       <h2 style="font-size:30px">{d.blog.related}</h2>
