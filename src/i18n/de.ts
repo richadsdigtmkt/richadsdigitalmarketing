@@ -180,7 +180,7 @@ export const de: Dict = {
         aiShort: "Sie hat die Website in einem sauberen Browser mit echten Anfragen durchgetestet und die Tests nach jeder Änderung wiederholt.",
         ai: 'Die KI hat in einem sauberen Browser End-to-End-Tests mit echten Formularanfragen durchgeführt und bei jedem Schritt den Netzwerkverkehr gelesen: welche Cookies vor und nach der Zustimmung entstehen, welche Tags laden und wann. Nach jeder Änderung hat sie dieselben Tests wiederholt, was von Hand Stunden dauert.',
         tools: ['Claude in Chrome', 'Google Ads', 'Google Tag Manager', 'GA4', 'Consent Mode v2'],
-        result: "Im vierten Quartal 2026 gingen mehr als doppelt so viele Anfragen ein wie im Quartal davor, Formulare und Termine zusammen, bei 15 % mehr Investition. Zeitgleich ging die neue Website des Kunden online. Jede Anfrage kommt jetzt mit ihrer Kampagne an.",
+        result: "Im vierten Quartal 2026 gingen mehr als doppelt so viele Anfragen ein wie im Quartal davor, Formulare und Termine zusammen, bei 15 % mehr Investition. Zeitgleich ging die neue Website des Kunden online. Bei den Anfragen ist jetzt erkennbar, aus welcher Kampagne sie stammen.",
       },
       {
         client: 'TOWASAN', url: 'https://towasan.de/', image: 'case-towasan',

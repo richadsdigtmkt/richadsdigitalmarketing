@@ -181,7 +181,7 @@ export const ca: Dict = {
         aiShort: "Va provar el web de principi a fi en un navegador net, amb enviaments reals, i va repetir les proves després de cada canvi.",
         ai: "La IA va fer proves de punta a punta en un navegador net, amb enviaments reals del formulari, i va llegir el trànsit de xarxa a cada pas: quines galetes es creen abans i després d'acceptar, quines etiquetes carreguen i quan. Va repetir les mateixes proves després de cada canvi, una cosa que a mà porta hores.",
         tools: ['Claude in Chrome', 'Google Ads', 'Google Tag Manager', 'GA4', 'Consent Mode v2'],
-        result: "El quart trimestre de 2026 van entrar més del doble de consultes que el trimestre anterior, entre formularis i cites, amb un 15 % més d'inversió. El canvi va coincidir amb el web nou del client. Cada consulta arriba ara amb la seva campanya d'origen.",
+        result: "El quart trimestre de 2026 van entrar més del doble de consultes que el trimestre anterior, entre formularis i cites, amb un 15 % més d'inversió. El canvi va coincidir amb el web nou del client. Les consultes arriben ara amb la seva campanya d'origen.",
       },
       {
         client: 'TOWASAN', url: 'https://towasan.de/', image: 'case-towasan',

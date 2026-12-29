@@ -179,7 +179,7 @@ export const en: Dict = {
         aiShort: "It tested the website end to end in a clean browser, with real submissions, and repeated the tests after every change.",
         ai: 'The AI ran end-to-end tests in a clean browser with real form submissions and read the network traffic at every step: which cookies are set before and after consent, which tags load and when. It repeated the same tests after every change, something that takes hours by hand.',
         tools: ['Claude in Chrome', 'Google Ads', 'Google Tag Manager', 'GA4', 'Consent Mode v2'],
-        result: "In the fourth quarter of 2026 the client received more than twice the enquiries of the previous quarter, forms and appointments combined, with 15% more investment. The change coincided with the client's new website. Each enquiry now arrives with its source campaign.",
+        result: "In the fourth quarter of 2026 the client received more than twice the enquiries of the previous quarter, forms and appointments combined, with 15% more investment. The change coincided with the client's new website. Enquiries now arrive with their source campaign.",
       },
       {
         client: 'TOWASAN', url: 'https://towasan.de/', image: 'case-towasan',

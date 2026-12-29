@@ -179,7 +179,7 @@ export const es: Dict = {
         aiShort: "Probó la web de principio a fin en un navegador limpio, con envíos reales, y repitió las pruebas después de cada cambio.",
         ai: 'La IA hizo pruebas de punta a punta en un navegador limpio, con envíos reales del formulario, y leyó el tráfico de red en cada paso: qué cookies se crean antes y después de aceptar, qué etiquetas cargan y cuándo. Repitió las mismas pruebas después de cada cambio, algo que a mano lleva horas.',
         tools: ['Claude in Chrome', 'Google Ads', 'Google Tag Manager', 'GA4', 'Consent Mode v2'],
-        result: "En el cuarto trimestre de 2026 entraron más del doble de consultas que en el trimestre anterior, entre formularios y citas, con un 15 % más de inversión. El cambio coincidió con la web nueva del cliente. Cada consulta llega ahora con su campaña de origen.",
+        result: "En el cuarto trimestre de 2026 entraron más del doble de consultas que en el trimestre anterior, entre formularios y citas, con un 15 % más de inversión. El cambio coincidió con la web nueva del cliente. Las consultas llegan ahora con su campaña de origen.",
       },
       {
         client: 'TOWASAN', url: 'https://towasan.de/', image: 'case-towasan',
