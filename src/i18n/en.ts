@@ -149,8 +149,8 @@ export const en: Dict = {
     note: 'Results depend on each business, its market and its starting point. If you want to know what could be done in yours, tell me about it.',
     items: [
       {
-        stat: { v: '× 2.8', l: 'monthly sales' },
-        sector: "Games console repair", market: "Germany",
+        client: 'Konsolen Reparatur', url: 'https://konsolen-reparatur.de/', image: 'case-konsolen',
+        sector: "Console repair", market: "Germany",
         services: "Google Ads, landing pages and CRO, tracking, offline conversions",
         title: "2.8 times the monthly sales with 1.8 times the investment",
         situation: "A German workshop that repairs consoles, mostly PS5, by post from anywhere in the country, although many of its customers look for a repair near home. Almost everything starts with a form request, and the sale closes days later. I have managed its campaigns since March 2025, with a break late that year.",

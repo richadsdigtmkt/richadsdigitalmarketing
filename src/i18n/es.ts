@@ -149,8 +149,8 @@ export const es: Dict = {
     note: 'Los resultados dependen de cada negocio, de su mercado y de su punto de partida. Si quieres saber qué se podría hacer en el tuyo, cuéntamelo y lo valoramos.',
     items: [
       {
-        stat: { v: '× 2,8', l: 'ventas mensuales' },
-        sector: "Reparación de videoconsolas", market: "Alemania",
+        client: 'Konsolen Reparatur', url: 'https://konsolen-reparatur.de/', image: 'case-konsolen',
+        sector: "Reparación de consolas", market: "Alemania",
         services: "Google Ads, landings y CRO, tracking, conversiones offline",
         title: "Ventas mensuales multiplicadas por 2,8 con 1,8 veces la inversión",
         situation: "Un taller alemán que repara consolas, sobre todo PS5, por envío a todo el país, aunque muchos de sus clientes buscan una reparación cerca de casa. Casi todo empieza con una solicitud por formulario y la venta se cierra días después. Llevo sus campañas desde marzo de 2025, con una pausa a finales de ese año.",

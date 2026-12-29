@@ -150,8 +150,8 @@ export const de: Dict = {
     note: 'Ergebnisse hängen vom Unternehmen, vom Markt und vom Ausgangspunkt ab. Wenn Sie wissen möchten, was bei Ihnen möglich ist, schreiben Sie mir.',
     items: [
       {
-        stat: { v: '× 2,8', l: 'Monatsumsatz' },
-        sector: "Reparatur von Spielkonsolen", market: "Deutschland",
+        client: 'Konsolen Reparatur', url: 'https://konsolen-reparatur.de/', image: 'case-konsolen',
+        sector: "Konsolenreparatur", market: "Deutschland",
         services: "Google Ads, Landingpages und CRO, Tracking, Offline-Conversions",
         title: "2,8-facher Monatsumsatz bei 1,8-facher Investition",
         situation: "Eine deutsche Werkstatt, die Konsolen, vor allem die PS5, per Versand aus dem ganzen Land repariert, obwohl viele Kunden eine Reparatur in ihrer Nähe suchen. Fast alles beginnt mit einer Formularanfrage, der Verkauf folgt Tage später. Ich betreue die Kampagnen seit März 2025, mit einer Pause Ende des Jahres.",

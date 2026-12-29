@@ -22,8 +22,7 @@ export interface Service {
 export interface CaseStudy {
   client?: string; // nombre del cliente (solo clientes aprobados)
   url?: string;
-  image?: string; // nombre base en public/img, p. ej. case-graphodata
-  stat?: { v: string; l: string }; // cifra destacada cuando el caso va sin nombre ni imagen
+  image?: string; // nombre base en public/img, p. ej. case-konsolen
   ai?: string; // cómo se usó la IA
   aiShort?: string; // resumen de una frase para la portada
   blocks?: { h: string; p: string }[]; // trabajo por apartados; si existe, sustituye a work

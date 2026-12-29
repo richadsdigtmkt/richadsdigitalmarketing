@@ -32,11 +32,12 @@ export type Lang = (typeof LANGS)[number];
 export const DEFAULT_LANG: Lang = 'es';
 
 // Clientes que se pueden nombrar como referencia (aprobado por Ricard el 22/12/2026).
-export const CLIENTS = ['SpeicherArt', 'Graphodata', 'Data Unit', 'Zürich Laser', 'Friedmann Forklifts', 'HKK Bionics', 'Betten', 'TOWASAN', 'FTW Gaming', 'āsmi Ayurveda', 'Belvano'];
+export const CLIENTS = ['SpeicherArt', 'Konsolen Reparatur', 'Graphodata', 'Data Unit', 'Zürich Laser', 'Friedmann Forklifts', 'HKK Bionics', 'Betten', 'TOWASAN', 'FTW Gaming', 'āsmi Ayurveda', 'Belvano'];
 
 /** Logos de clientes (public/img/clients), en gris y atenuados en la web. */
 export const CLIENT_LOGOS: { name: string; file: string; w: number }[] = [
   { name: 'SpeicherArt', file: 'speicherart', w: 243 },
+  { name: 'Konsolen Reparatur', file: 'konsolen', w: 420 },
   { name: 'Graphodata Trademark', file: 'graphodata', w: 400 },
   { name: 'Data Unit', file: 'dataunit', w: 96 },
   { name: 'Zürich Laser', file: 'zurichlaser', w: 420 },
